@@ -14,7 +14,9 @@
   /* ================================================================
    *  1. DONNÉES
    * ================================================================ */
-  var IMG = 'assets/images/gammes/';
+  var IMG = section.getAttribute('data-images') || 'assets/images/gammes/';
+  var LIENS = {};
+  try { LIENS = JSON.parse(section.getAttribute('data-liens') || '{}'); } catch (err) {}
   // proportions hauteur / largeur de chaque visuel (pour réserver la place avant chargement)
   var RATIO = { 'olive-verte': 1.25, 'olive-noire': 1.25, 'feuille': 0.25, 'rameau': 0.75, 'goutte': 1.4 };
   var BOUTEILLE = { x: 631, y: 95, w: 178, ratio: 1000 / 254 };
@@ -115,8 +117,7 @@
   }
 
   function ouvrirGamme(cle) {
-    if (typeof window.showDetailPage === 'function') { window.showDetailPage(cle); }
-    else { window.location.href = '?p=' + cle; }
+    window.location.href = LIENS[cle] || ('?p=' + cle);
   }
 
   /* ================================================================
@@ -297,18 +298,12 @@
     section.style.setProperty('--gs-fond-cta', g.couleurCta);
     devises.forEach(function (d) { d.classList.toggle('active', d.getAttribute('data-gamme') === g.cle); });
     if (cta) {
-      cta.setAttribute('href', '?p=' + g.cle);
+      cta.setAttribute('href', LIENS[g.cle] || ('?p=' + g.cle));
       cta.setAttribute('data-gamme', g.cle);
     }
     if (direct) { direct.textContent = g.mot + ' Signature'; }
   }
 
-  if (cta) {
-    cta.addEventListener('click', function (e) {
-      e.preventDefault();
-      ouvrirGamme(cta.getAttribute('data-gamme') || 'sun');
-    });
-  }
 
   /* ================================================================
    *  6. CHANGEMENT DE GAMME
