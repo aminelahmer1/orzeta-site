@@ -723,7 +723,7 @@ html[dir="rtl"] @media (min-width:1024px){.hero-defiler{position:absolute;left:5
 @keyframes heroDefiler{0%{opacity:0;transform:translateY(0);}30%{opacity:1;}100%{opacity:0;transform:translateY(12px);}}
 @media (min-width:1024px){.hero-defiler{display:block;}}
 @media (prefers-reduced-motion:reduce){.hero-defiler span{animation:none;}}
-</style><link href="orzeta.css?v=2" rel="stylesheet"/><script type="application/ld+json"><?= json_encode([
+</style><link href="orzeta.css?v=2" rel="stylesheet"/><link href="assets/css/gammes-slider.css?v=1" rel="stylesheet"/><script type="application/ld+json"><?= json_encode([
   '@context' => 'https://schema.org',
   '@graph' => [
     ['@type' => 'Organization', '@id' => $SITE_URL . '/#organization', 'name' => 'Orzeta', 'url' => $SITE_URL . '/',
@@ -2351,20 +2351,30 @@ document.querySelectorAll('.reveal-item').forEach(function(el) {
 </section>
 </div>
 <div class="hidden w-full" id="detail-produits">
-<!-- BANNIÈRE -->
-<section class="relative w-full h-[52vh] min-h-[340px] max-h-[540px] overflow-hidden">
-<div class="absolute inset-0">
-<img data-banniere="1" alt="La collection Orzeta" class="w-full h-full object-cover ken-burns-slow" src="assets/images/produits-banniere.png" loading="lazy" decoding="async"/>
+<!-- SLIDER DES GAMMES (Sun / Grove / Organic) — assets/css/gammes-slider.css + assets/js/gammes-slider.js -->
+<section class="gs" id="gammes-slider" aria-roledescription="carrousel" aria-label="Nos huiles d'olive">
+<h1 class="sr-only">Nos Produits</h1>
+<div class="gs-stage" id="gs-stage"></div>
+<div class="gs-ui">
+<div class="gs-haut gs-monte">
+<span class="gs-surtitre">La Collection</span>
+<nav class="gs-onglets" aria-label="Nos gammes">
+<button class="gs-onglet" type="button" data-i="0">Sun</button>
+<button class="gs-onglet" type="button" data-i="1">Grove</button>
+<button class="gs-onglet" type="button" data-i="2">Organic</button>
+<span class="gs-trait" id="gs-trait" aria-hidden="true"></span>
+</nav>
 </div>
-<div class="absolute inset-0 bg-gradient-to-r from-black/75 via-black/30 to-black/45"></div>
-<div class="relative z-10 h-full max-w-7xl mx-auto px-6 lg:px-12 flex flex-col justify-center">
-<div class="max-w-lg">
-<span class="text-xs font-bold uppercase tracking-[0.3em] font-label text-white/80 expertise-fade-up" style="animation-delay:.05s">La Collection</span>
-<h1 class="mt-4 font-headline text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight expertise-fade-up" style="text-shadow:0 2px 20px rgba(0,0,0,.5);animation-delay:.15s">Nos Produits</h1>
-<p class="mt-5 text-white/90 text-sm sm:text-base font-body leading-relaxed expertise-fade-up" style="text-shadow:0 1px 8px rgba(0,0,0,.45);animation-delay:.25s">D'une même terre baignée de soleil naissent trois expressions distinctes, qui révèlent chacune une facette de notre héritage oléicole.</p>
+<button class="gs-fleche prec gs-monte" id="gs-prec" type="button" aria-label="Gamme précédente"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 14H4 M12 6l-8 8 8 8"/></svg></button>
+<div class="gs-bas gs-monte">
+<p class="gs-devise"><span data-gamme="sun" class="active">L'essentiel du quotidien</span><span data-gamme="grove">L'essentiel à table</span><span data-gamme="organic">L'essentiel bio</span></p>
+<a class="gs-cta" id="gs-cta" href="?p=sun" data-gamme="sun"><span>Découvrir</span><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14h20 M16 6l8 8-8 8"/></svg></a>
 </div>
+<button class="gs-fleche suiv gs-monte" id="gs-suiv" type="button" aria-label="Gamme suivante"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14h20 M16 6l8 8-8 8"/></svg></button>
+<p class="sr-only" id="gs-direct" aria-live="polite">Sun Signature</p>
 </div>
 </section>
+<script src="assets/js/gammes-slider.js?v=1" defer></script>
 <section class="w-full py-16 md:py-20 bg-surface">
 <div class="max-w-7xl mx-auto px-6 lg:px-12">
 <div class="grid grid-cols-1 md:grid-cols-3 gap-7 lg:gap-9">
