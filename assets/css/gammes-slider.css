@@ -1,0 +1,228 @@
+/* ==== Orzeta — slider des gammes (page Produits) ====
+   Inspiré du modèle « Smoothie Slider » : une bouteille au centre, le nom de la gamme
+   en très grand derrière, des olives et des feuilles qui flottent, et un fond aux
+   couleurs de chaque gamme (Sun = orange, Grove = vert, Organic = écru).
+   Repère de dessin : un cadre de 1440 x 900 mis à l'échelle via --gs-u. */
+
+.gs{
+  --gs-u:1px;          /* unité du cadre 1440 x 900 */
+  --gs-fy:0px;         /* décalage vertical (mobile) */
+  --gs-texte:#fff;     /* couleur de l'interface, change selon la gamme */
+  --gs-ombre-texte:0 1px 8px rgba(40,20,5,.22);
+  position:relative;
+  width:100%;
+  height:clamp(560px, calc(100svh - 9rem), 880px);
+  overflow:hidden;
+  isolation:isolate;
+  background:#EA580D;
+  color:var(--gs-texte);
+  transition:color .6s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.gs[data-ton="clair"]{ --gs-texte:#153C1F; --gs-ombre-texte:none; }
+
+/* ---- scènes ---------------------------------------------------------- */
+.gs-stage{
+  position:absolute; inset:0;
+  overflow:hidden;
+  user-select:none; -webkit-user-select:none;
+  touch-action:pan-y;
+  direction:ltr;
+}
+.gs-slide{
+  position:absolute; inset:0;
+  overflow:hidden;
+  visibility:hidden;
+  z-index:0;
+}
+.gs-slide.courante{ visibility:visible; z-index:2; }
+.gs-slide.entrante{ visibility:visible; z-index:1; }
+
+.gs-cadre{
+  position:absolute;
+  left:calc(50% - var(--gs-u) * 720);
+  top:calc(50% - var(--gs-u) * 450 + var(--gs-fy));
+  width:calc(var(--gs-u) * 1440);
+  height:calc(var(--gs-u) * 900);
+}
+.gs-couche{ position:absolute; inset:0; will-change:transform; }
+
+/* halo lumineux derrière la bouteille */
+.gs-halo{
+  position:absolute;
+  left:calc(var(--gs-u) * 420); top:calc(var(--gs-u) * 120);
+  width:calc(var(--gs-u) * 600); height:calc(var(--gs-u) * 600);
+  border-radius:50%;
+  pointer-events:none;
+}
+
+/* nom de la gamme en très grand */
+.gs-mot{
+  position:absolute; left:0; right:0;
+  font-family:Literata, Georgia, serif;
+  font-weight:700;
+  line-height:1;
+  white-space:nowrap;
+  text-align:center;
+  text-transform:uppercase;
+  pointer-events:none;
+}
+
+/* ombres au sol */
+.gs-ombre{
+  position:absolute;
+  border-radius:50%;
+  pointer-events:none;
+  filter:blur(calc(var(--gs-u) * 5));
+}
+
+/* bouteille */
+.gs-bouteille{
+  position:absolute;
+  display:block;
+  height:auto;
+  cursor:pointer;
+  filter:drop-shadow(0 calc(var(--gs-u) * 24) calc(var(--gs-u) * 26) rgba(20,10,0,.28));
+  -webkit-user-drag:none;
+}
+
+/* olives, feuilles, gouttes */
+.gs-piece{ position:absolute; pointer-events:none; }
+.gs-piece img{
+  display:block; width:100%; height:auto;
+  animation:gsFlotte var(--gs-dur, 4s) ease-in-out infinite alternate;
+  animation-delay:var(--gs-delai, 0s);
+  will-change:transform;
+  -webkit-user-drag:none;
+}
+.gs-coin{ filter:blur(calc(var(--gs-u) * 8)); opacity:.9; }
+
+@keyframes gsFlotte{
+  from{ transform:translateY(calc(var(--gs-u) * -8)) rotate(calc(var(--gs-r) - 3deg)); }
+  to  { transform:translateY(calc(var(--gs-u) *  8)) rotate(calc(var(--gs-r) + 3deg)); }
+}
+@keyframes gsEntree{
+  from{ transform:translateX(var(--gs-depuis, 0px)); }
+  to  { transform:translateX(0); }
+}
+
+/* ---- interface ------------------------------------------------------ */
+.gs-ui{
+  position:absolute; inset:0; z-index:10;
+  pointer-events:none;
+  text-shadow:var(--gs-ombre-texte);
+}
+.gs-ui a,.gs-ui button{
+  pointer-events:auto;
+  background:none; border:0; padding:0; margin:0;
+  color:inherit; font:inherit; text-decoration:none;
+  cursor:pointer;
+}
+.gs-ui a:focus-visible,.gs-ui button:focus-visible{
+  outline:2px solid currentColor; outline-offset:4px; border-radius:6px;
+}
+
+.gs-haut{
+  position:absolute; left:0; right:0; top:26px;
+  display:flex; flex-direction:column; align-items:center; gap:14px;
+}
+.gs-surtitre{
+  font-family:'Nunito Sans', sans-serif;
+  font-size:11px; font-weight:700;
+  letter-spacing:.32em; text-transform:uppercase;
+  opacity:.85;
+}
+.gs-onglets{
+  position:relative;
+  display:flex; gap:56px;
+  font-family:'Nunito Sans', sans-serif;
+  font-size:17px; font-weight:600;
+  white-space:nowrap;
+}
+.gs-onglet{ position:relative; padding:6px 0; line-height:1.2; opacity:.78; transition:opacity .3s ease; }
+.gs-onglet:hover,.gs-onglet[aria-current="true"]{ opacity:1; }
+.gs-trait{
+  position:absolute; left:0; top:calc(100% + 1px);
+  height:2px; width:0; border-radius:2px;
+  background:currentColor;
+  pointer-events:none;
+  transition:transform .6s cubic-bezier(.65,0,.35,1), width .6s cubic-bezier(.65,0,.35,1);
+}
+
+.gs-bas{
+  position:absolute; left:0; right:0; bottom:30px;
+  display:flex; flex-direction:column; align-items:center; gap:12px;
+}
+.gs-devise{
+  font-family:Literata, Georgia, serif;
+  font-style:italic;
+  font-size:19px;
+  min-height:1.3em;
+}
+.gs-devise span{ display:none; }
+.gs-devise span.active{ display:inline; animation:gsMonte .7s cubic-bezier(.22,.8,.3,1) both; }
+.gs-ui .gs-cta{
+  display:inline-flex; align-items:center; gap:10px;
+  font-family:'Nunito Sans', sans-serif;
+  font-size:13px; font-weight:700;
+  letter-spacing:.22em; text-transform:uppercase;
+  padding:13px 26px;
+  border-radius:999px;
+  border:1.5px solid currentColor;
+  text-shadow:none;
+  background:rgba(255,255,255,.08);
+  transition:background-color .3s ease, color .3s ease, transform .25s ease;
+}
+.gs-ui .gs-cta:hover{ background:var(--gs-texte); color:var(--gs-fond-cta, #EA580D); transform:translateY(-2px); }
+.gs-ui .gs-cta svg{ width:16px; height:16px; }
+
+.gs-fleche{
+  position:absolute; bottom:34px;
+  width:52px; height:52px;
+  display:grid; place-items:center;
+  border-radius:50%;
+  border:1.5px solid currentColor !important;
+  transition:background-color .3s ease, transform .25s ease;
+}
+.gs-fleche:hover{ transform:scale(1.06); }
+.gs-fleche.prec{ left:36px; }
+.gs-fleche.suiv{ right:36px; }
+.gs-fleche svg{ width:22px; height:22px; display:block; overflow:visible; }
+
+/* entrée de l'interface */
+.gs .gs-monte{ opacity:0; }
+.gs.pret .gs-monte{ animation:gsMonte 1s cubic-bezier(.22,.8,.3,1) both; }
+.gs.pret .gs-haut{ animation-delay:.2s; }
+.gs.pret .gs-fleche.prec{ animation-delay:.4s; }
+.gs.pret .gs-bas{ animation-delay:.5s; }
+.gs.pret .gs-fleche.suiv{ animation-delay:.6s; }
+@keyframes gsMonte{
+  from{ opacity:0; translate:0 14px; }
+  to  { opacity:1; translate:0 0; }
+}
+
+/* ---- mobile --------------------------------------------------------- */
+.gs.mobile{ height:clamp(540px, 82svh, 760px); }
+.gs.mobile .gs-haut{ top:18px; gap:10px; }
+.gs.mobile .gs-onglets{ gap:24px; font-size:15px; }
+.gs.mobile .gs-bas{ bottom:22px; gap:10px; }
+.gs.mobile .gs-devise{ font-size:16px; }
+.gs.mobile .gs-ui .gs-cta{ font-size:12px; padding:11px 20px; }
+.gs.mobile .gs-fleche{ width:44px; height:44px; bottom:26px; }
+.gs.mobile .gs-fleche.prec{ left:12px; }
+.gs.mobile .gs-fleche.suiv{ right:12px; }
+.gs.mobile .gs-fleche svg{ width:18px; height:18px; }
+
+/* arabe : police adaptée pour la devise */
+html[lang="ar"] .gs-devise{ font-family:Amiri, 'Noto Sans Arabic', serif; font-style:normal; font-size:21px; }
+html[lang="ar"] .gs-surtitre,html[lang="ar"] .gs-cta{ letter-spacing:0; font-family:'Noto Sans Arabic', sans-serif; }
+
+/* ---- mouvement réduit ----------------------------------------------- */
+@media (prefers-reduced-motion: reduce){
+  .gs-piece img{ animation:none !important; transform:rotate(var(--gs-r, 0deg)); }
+  .gs-trait{ transition:none !important; }
+  .gs .gs-monte{ opacity:1 !important; animation:none !important; }
+  .gs-devise span.active{ animation:none !important; }
+}
+
+html[dir="rtl"] .gs-ui .gs-cta svg{ transform:scaleX(-1); }

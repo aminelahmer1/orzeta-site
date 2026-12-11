@@ -1,20 +1,309 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://orzeta.com/</loc><lastmod>2026-09-28</lastmod><priority>1.0</priority></url>
-  <url><loc>https://orzeta.com/?p=produits</loc><lastmod>2026-09-28</lastmod><priority>0.8</priority></url>
-  <url><loc>https://orzeta.com/?p=sun</loc><lastmod>2026-09-28</lastmod><priority>0.8</priority></url>
-  <url><loc>https://orzeta.com/?p=grove</loc><lastmod>2026-09-28</lastmod><priority>0.8</priority></url>
-  <url><loc>https://orzeta.com/?p=organic</loc><lastmod>2026-09-28</lastmod><priority>0.8</priority></url>
-  <url><loc>https://orzeta.com/?p=recettes</loc><lastmod>2026-09-28</lastmod><priority>0.8</priority></url>
-  <url><loc>https://orzeta.com/?p=histoire</loc><lastmod>2026-09-28</lastmod><priority>0.8</priority></url>
-  <url><loc>https://orzeta.com/?p=contact</loc><lastmod>2026-09-28</lastmod><priority>0.8</priority></url>
-  <url><loc>https://orzeta.com/?p=recettes&amp;r=slata-tounsia</loc><lastmod>2026-09-28</lastmod><priority>0.6</priority></url>
-  <url><loc>https://orzeta.com/?p=recettes&amp;r=daurade</loc><lastmod>2026-09-28</lastmod><priority>0.6</priority></url>
-  <url><loc>https://orzeta.com/?p=recettes&amp;r=fenouil-orange</loc><lastmod>2026-09-28</lastmod><priority>0.6</priority></url>
-  <url><loc>https://orzeta.com/?p=recettes&amp;r=poulpe</loc><lastmod>2026-09-28</lastmod><priority>0.6</priority></url>
-  <url><loc>https://orzeta.com/?p=recettes&amp;r=bruschetta</loc><lastmod>2026-09-28</lastmod><priority>0.6</priority></url>
-  <url><loc>https://orzeta.com/?p=recettes&amp;r=agneau</loc><lastmod>2026-09-28</lastmod><priority>0.6</priority></url>
-  <url><loc>https://orzeta.com/?p=recettes&amp;r=caprese</loc><lastmod>2026-09-28</lastmod><priority>0.6</priority></url>
-  <url><loc>https://orzeta.com/?p=recettes&amp;r=houmous</loc><lastmod>2026-09-28</lastmod><priority>0.6</priority></url>
-  <url><loc>https://orzeta.com/?p=recettes&amp;r=tartare-saumon</loc><lastmod>2026-09-28</lastmod><priority>0.6</priority></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://orzeta.com/</loc><lastmod>2026-12-07</lastmod><priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://orzeta.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://orzeta.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://orzeta.com/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://orzeta.com/"/>
+  </url>
+  <url><loc>https://orzeta.com/en/</loc><lastmod>2026-12-07</lastmod><priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://orzeta.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://orzeta.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://orzeta.com/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://orzeta.com/"/>
+  </url>
+  <url><loc>https://orzeta.com/ar/</loc><lastmod>2026-12-07</lastmod><priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://orzeta.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://orzeta.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://orzeta.com/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://orzeta.com/"/>
+  </url>
+  <url><loc>https://orzeta.com/produits</loc><lastmod>2026-12-07</lastmod><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://orzeta.com/produits"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://orzeta.com/en/produits"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://orzeta.com/ar/produits"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://orzeta.com/produits"/>
+  </url>
+  <url><loc>https://orzeta.com/en/produits</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://orzeta.com/produits"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://orzeta.com/en/produits"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://orzeta.com/ar/produits"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://orzeta.com/produits"/>
+  </url>
+  <url><loc>https://orzeta.com/ar/produits</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://orzeta.com/produits"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://orzeta.com/en/produits"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://orzeta.com/ar/produits"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://orzeta.com/produits"/>
+  </url>
+  <url><loc>https://orzeta.com/sun</loc><lastmod>2026-12-07</lastmod><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://orzeta.com/sun"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://orzeta.com/en/sun"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://orzeta.com/ar/sun"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://orzeta.com/sun"/>
+  </url>
+  <url><loc>https://orzeta.com/en/sun</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://orzeta.com/sun"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://orzeta.com/en/sun"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://orzeta.com/ar/sun"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://orzeta.com/sun"/>
+  </url>
+  <url><loc>https://orzeta.com/ar/sun</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://orzeta.com/sun"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://orzeta.com/en/sun"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://orzeta.com/ar/sun"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://orzeta.com/sun"/>
+  </url>
+  <url><loc>https://orzeta.com/grove</loc><lastmod>2026-12-07</lastmod><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://orzeta.com/grove"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://orzeta.com/en/grove"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://orzeta.com/ar/grove"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://orzeta.com/grove"/>
+  </url>
+  <url><loc>https://orzeta.com/en/grove</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://orzeta.com/grove"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://orzeta.com/en/grove"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://orzeta.com/ar/grove"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://orzeta.com/grove"/>
+  </url>
+  <url><loc>https://orzeta.com/ar/grove</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://orzeta.com/grove"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://orzeta.com/en/grove"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://orzeta.com/ar/grove"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://orzeta.com/grove"/>
+  </url>
+  <url><loc>https://orzeta.com/organic</loc><lastmod>2026-12-07</lastmod><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://orzeta.com/organic"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://orzeta.com/en/organic"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://orzeta.com/ar/organic"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://orzeta.com/organic"/>
+  </url>
+  <url><loc>https://orzeta.com/en/organic</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://orzeta.com/organic"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://orzeta.com/en/organic"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://orzeta.com/ar/organic"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://orzeta.com/organic"/>
+  </url>
+  <url><loc>https://orzeta.com/ar/organic</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://orzeta.com/organic"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://orzeta.com/en/organic"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://orzeta.com/ar/organic"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://orzeta.com/organic"/>
+  </url>
+  <url><loc>https://orzeta.com/recettes</loc><lastmod>2026-12-07</lastmod><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://orzeta.com/recettes"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://orzeta.com/en/recettes"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://orzeta.com/ar/recettes"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://orzeta.com/recettes"/>
+  </url>
+  <url><loc>https://orzeta.com/en/recettes</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://orzeta.com/recettes"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://orzeta.com/en/recettes"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://orzeta.com/ar/recettes"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://orzeta.com/recettes"/>
+  </url>
+  <url><loc>https://orzeta.com/ar/recettes</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://orzeta.com/recettes"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://orzeta.com/en/recettes"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://orzeta.com/ar/recettes"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://orzeta.com/recettes"/>
+  </url>
+  <url><loc>https://orzeta.com/histoire</loc><lastmod>2026-12-07</lastmod><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://orzeta.com/histoire"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://orzeta.com/en/histoire"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://orzeta.com/ar/histoire"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://orzeta.com/histoire"/>
+  </url>
+  <url><loc>https://orzeta.com/en/histoire</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://orzeta.com/histoire"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://orzeta.com/en/histoire"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://orzeta.com/ar/histoire"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://orzeta.com/histoire"/>
+  </url>
+  <url><loc>https://orzeta.com/ar/histoire</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://orzeta.com/histoire"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://orzeta.com/en/histoire"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://orzeta.com/ar/histoire"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://orzeta.com/histoire"/>
+  </url>
+  <url><loc>https://orzeta.com/contact</loc><lastmod>2026-12-07</lastmod><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://orzeta.com/contact"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://orzeta.com/en/contact"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://orzeta.com/ar/contact"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://orzeta.com/contact"/>
+  </url>
+  <url><loc>https://orzeta.com/en/contact</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://orzeta.com/contact"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://orzeta.com/en/contact"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://orzeta.com/ar/contact"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://orzeta.com/contact"/>
+  </url>
+  <url><loc>https://orzeta.com/ar/contact</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://orzeta.com/contact"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://orzeta.com/en/contact"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://orzeta.com/ar/contact"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://orzeta.com/contact"/>
+  </url>
+  <url><loc>https://orzeta.com/recettes/slata-tounsia</loc><lastmod>2026-12-07</lastmod><priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://orzeta.com/recettes/slata-tounsia"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://orzeta.com/en/recettes/slata-tounsia"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://orzeta.com/ar/recettes/slata-tounsia"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://orzeta.com/recettes/slata-tounsia"/>
+  </url>
+  <url><loc>https://orzeta.com/en/recettes/slata-tounsia</loc><lastmod>2026-12-07</lastmod><priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://orzeta.com/recettes/slata-tounsia"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://orzeta.com/en/recettes/slata-tounsia"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://orzeta.com/ar/recettes/slata-tounsia"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://orzeta.com/recettes/slata-tounsia"/>
+  </url>
+  <url><loc>https://orzeta.com/ar/recettes/slata-tounsia</loc><lastmod>2026-12-07</lastmod><priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://orzeta.com/recettes/slata-tounsia"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://orzeta.com/en/recettes/slata-tounsia"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://orzeta.com/ar/recettes/slata-tounsia"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://orzeta.com/recettes/slata-tounsia"/>
+  </url>
+  <url><loc>https://orzeta.com/recettes/daurade</loc><lastmod>2026-12-07</lastmod><priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://orzeta.com/recettes/daurade"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://orzeta.com/en/recettes/daurade"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://orzeta.com/ar/recettes/daurade"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://orzeta.com/recettes/daurade"/>
+  </url>
+  <url><loc>https://orzeta.com/en/recettes/daurade</loc><lastmod>2026-12-07</lastmod><priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://orzeta.com/recettes/daurade"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://orzeta.com/en/recettes/daurade"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://orzeta.com/ar/recettes/daurade"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://orzeta.com/recettes/daurade"/>
+  </url>
+  <url><loc>https://orzeta.com/ar/recettes/daurade</loc><lastmod>2026-12-07</lastmod><priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://orzeta.com/recettes/daurade"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://orzeta.com/en/recettes/daurade"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://orzeta.com/ar/recettes/daurade"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://orzeta.com/recettes/daurade"/>
+  </url>
+  <url><loc>https://orzeta.com/recettes/fenouil-orange</loc><lastmod>2026-12-07</lastmod><priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://orzeta.com/recettes/fenouil-orange"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://orzeta.com/en/recettes/fenouil-orange"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://orzeta.com/ar/recettes/fenouil-orange"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://orzeta.com/recettes/fenouil-orange"/>
+  </url>
+  <url><loc>https://orzeta.com/en/recettes/fenouil-orange</loc><lastmod>2026-12-07</lastmod><priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://orzeta.com/recettes/fenouil-orange"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://orzeta.com/en/recettes/fenouil-orange"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://orzeta.com/ar/recettes/fenouil-orange"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://orzeta.com/recettes/fenouil-orange"/>
+  </url>
+  <url><loc>https://orzeta.com/ar/recettes/fenouil-orange</loc><lastmod>2026-12-07</lastmod><priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://orzeta.com/recettes/fenouil-orange"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://orzeta.com/en/recettes/fenouil-orange"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://orzeta.com/ar/recettes/fenouil-orange"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://orzeta.com/recettes/fenouil-orange"/>
+  </url>
+  <url><loc>https://orzeta.com/recettes/poulpe</loc><lastmod>2026-12-07</lastmod><priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://orzeta.com/recettes/poulpe"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://orzeta.com/en/recettes/poulpe"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://orzeta.com/ar/recettes/poulpe"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://orzeta.com/recettes/poulpe"/>
+  </url>
+  <url><loc>https://orzeta.com/en/recettes/poulpe</loc><lastmod>2026-12-07</lastmod><priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://orzeta.com/recettes/poulpe"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://orzeta.com/en/recettes/poulpe"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://orzeta.com/ar/recettes/poulpe"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://orzeta.com/recettes/poulpe"/>
+  </url>
+  <url><loc>https://orzeta.com/ar/recettes/poulpe</loc><lastmod>2026-12-07</lastmod><priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://orzeta.com/recettes/poulpe"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://orzeta.com/en/recettes/poulpe"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://orzeta.com/ar/recettes/poulpe"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://orzeta.com/recettes/poulpe"/>
+  </url>
+  <url><loc>https://orzeta.com/recettes/bruschetta</loc><lastmod>2026-12-07</lastmod><priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://orzeta.com/recettes/bruschetta"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://orzeta.com/en/recettes/bruschetta"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://orzeta.com/ar/recettes/bruschetta"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://orzeta.com/recettes/bruschetta"/>
+  </url>
+  <url><loc>https://orzeta.com/en/recettes/bruschetta</loc><lastmod>2026-12-07</lastmod><priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://orzeta.com/recettes/bruschetta"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://orzeta.com/en/recettes/bruschetta"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://orzeta.com/ar/recettes/bruschetta"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://orzeta.com/recettes/bruschetta"/>
+  </url>
+  <url><loc>https://orzeta.com/ar/recettes/bruschetta</loc><lastmod>2026-12-07</lastmod><priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://orzeta.com/recettes/bruschetta"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://orzeta.com/en/recettes/bruschetta"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://orzeta.com/ar/recettes/bruschetta"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://orzeta.com/recettes/bruschetta"/>
+  </url>
+  <url><loc>https://orzeta.com/recettes/agneau</loc><lastmod>2026-12-07</lastmod><priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://orzeta.com/recettes/agneau"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://orzeta.com/en/recettes/agneau"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://orzeta.com/ar/recettes/agneau"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://orzeta.com/recettes/agneau"/>
+  </url>
+  <url><loc>https://orzeta.com/en/recettes/agneau</loc><lastmod>2026-12-07</lastmod><priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://orzeta.com/recettes/agneau"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://orzeta.com/en/recettes/agneau"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://orzeta.com/ar/recettes/agneau"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://orzeta.com/recettes/agneau"/>
+  </url>
+  <url><loc>https://orzeta.com/ar/recettes/agneau</loc><lastmod>2026-12-07</lastmod><priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://orzeta.com/recettes/agneau"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://orzeta.com/en/recettes/agneau"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://orzeta.com/ar/recettes/agneau"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://orzeta.com/recettes/agneau"/>
+  </url>
+  <url><loc>https://orzeta.com/recettes/caprese</loc><lastmod>2026-12-07</lastmod><priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://orzeta.com/recettes/caprese"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://orzeta.com/en/recettes/caprese"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://orzeta.com/ar/recettes/caprese"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://orzeta.com/recettes/caprese"/>
+  </url>
+  <url><loc>https://orzeta.com/en/recettes/caprese</loc><lastmod>2026-12-07</lastmod><priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://orzeta.com/recettes/caprese"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://orzeta.com/en/recettes/caprese"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://orzeta.com/ar/recettes/caprese"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://orzeta.com/recettes/caprese"/>
+  </url>
+  <url><loc>https://orzeta.com/ar/recettes/caprese</loc><lastmod>2026-12-07</lastmod><priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://orzeta.com/recettes/caprese"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://orzeta.com/en/recettes/caprese"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://orzeta.com/ar/recettes/caprese"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://orzeta.com/recettes/caprese"/>
+  </url>
+  <url><loc>https://orzeta.com/recettes/houmous</loc><lastmod>2026-12-07</lastmod><priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://orzeta.com/recettes/houmous"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://orzeta.com/en/recettes/houmous"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://orzeta.com/ar/recettes/houmous"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://orzeta.com/recettes/houmous"/>
+  </url>
+  <url><loc>https://orzeta.com/en/recettes/houmous</loc><lastmod>2026-12-07</lastmod><priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://orzeta.com/recettes/houmous"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://orzeta.com/en/recettes/houmous"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://orzeta.com/ar/recettes/houmous"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://orzeta.com/recettes/houmous"/>
+  </url>
+  <url><loc>https://orzeta.com/ar/recettes/houmous</loc><lastmod>2026-12-07</lastmod><priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://orzeta.com/recettes/houmous"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://orzeta.com/en/recettes/houmous"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://orzeta.com/ar/recettes/houmous"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://orzeta.com/recettes/houmous"/>
+  </url>
+  <url><loc>https://orzeta.com/recettes/tartare-saumon</loc><lastmod>2026-12-07</lastmod><priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://orzeta.com/recettes/tartare-saumon"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://orzeta.com/en/recettes/tartare-saumon"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://orzeta.com/ar/recettes/tartare-saumon"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://orzeta.com/recettes/tartare-saumon"/>
+  </url>
+  <url><loc>https://orzeta.com/en/recettes/tartare-saumon</loc><lastmod>2026-12-07</lastmod><priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://orzeta.com/recettes/tartare-saumon"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://orzeta.com/en/recettes/tartare-saumon"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://orzeta.com/ar/recettes/tartare-saumon"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://orzeta.com/recettes/tartare-saumon"/>
+  </url>
+  <url><loc>https://orzeta.com/ar/recettes/tartare-saumon</loc><lastmod>2026-12-07</lastmod><priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://orzeta.com/recettes/tartare-saumon"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://orzeta.com/en/recettes/tartare-saumon"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://orzeta.com/ar/recettes/tartare-saumon"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://orzeta.com/recettes/tartare-saumon"/>
+  </url>
 </urlset>

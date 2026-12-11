@@ -332,7 +332,7 @@ function ajusterDevise() {
     fs = fs / r; d.style.fontSize = fs + 'rem';
   }
 }
-ajusterDevise();
+ajusterDevise();                                                                                                                                                                                                                           
 if (document.fonts && document.fonts.ready) { document.fonts.ready.then(ajusterDevise); }
 window.addEventListener('resize', ajusterRecto);
 if (document.fonts && document.fonts.ready) { document.fonts.ready.then(ajusterRecto); }

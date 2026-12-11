@@ -1,0 +1,432 @@
+[
+ {
+  "id": "slata-tounsia",
+  "gamme": "sun",
+  "categorie": "salade",
+  "temps": "moyen",
+  "minutes": 30,
+  "niveau": "facile",
+  "image": "assets/img/recette-sun-slata-tounsia.webp",
+  "titre": "Slata Tounsia",
+  "resume": "La salade nationale tunisienne, taillée très fin, où l'huile d'olive fait tout le travail d'assaisonnement.",
+  "duree": "30 min",
+  "personnes": "4 personnes",
+  "infos": [
+   [
+    "Pour",
+    "4 personnes"
+   ],
+   [
+    "Préparation",
+    "20 min"
+   ],
+   [
+    "Cuisson",
+    "10 min"
+   ],
+   [
+    "Niveau",
+    "Facile"
+   ]
+  ],
+  "ingredients": [
+   "4 tomates bien mûres",
+   "1 concombre",
+   "1 poivron vert",
+   "1 petit oignon rouge",
+   "2 œufs durs",
+   "100 g de thon à l'huile, égoutté",
+   "12 olives Chemlali",
+   "4 c. à s. d'Orzeta Sun",
+   "Le jus d'un demi-citron",
+   "Sel, poivre"
+  ],
+  "etapes": [
+   "Taillez tomates, concombre, poivron et oignon en tout petits dés réguliers de 2 à 3 mm. C'est la finesse de la coupe qui fait la différence.",
+   "Salez légèrement, laissez dégorger 5 minutes puis égouttez l'eau rendue.",
+   "Ajoutez le jus de citron, l'huile d'olive et le poivre, mélangez délicatement.",
+   "Dressez dans un plat creux, garnissez de thon émietté, d'œufs en quartiers et d'olives.",
+   "Servez frais, avec du pain pour saucer."
+  ],
+  "conseil": "Ne mélangez le thon qu'au dernier moment : il doit rester en morceaux visibles."
+ },
+ {
+  "id": "daurade",
+  "gamme": "sun",
+  "categorie": "plat",
+  "temps": "moyen",
+  "minutes": 35,
+  "niveau": "facile",
+  "image": "assets/img/recette-sun-daurade.webp",
+  "titre": "Daurade grillée à la sfaxienne",
+  "resume": "Le poisson entier grillé comme sur la côte : peau croustillante, chair nacrée, et un filet d'huile crue à la sortie du gril.",
+  "duree": "35 min",
+  "personnes": "2 personnes",
+  "infos": [
+   [
+    "Pour",
+    "2 personnes"
+   ],
+   [
+    "Préparation",
+    "15 min"
+   ],
+   [
+    "Cuisson",
+    "20 min"
+   ],
+   [
+    "Niveau",
+    "Facile"
+   ]
+  ],
+  "ingredients": [
+   "1 daurade de 800 g, vidée et écaillée",
+   "1 citron",
+   "3 gousses d'ail",
+   "1 bouquet de persil plat",
+   "4 c. à s. d'Orzeta Sun",
+   "Sel, poivre"
+  ],
+  "etapes": [
+   "Incisez la peau du poisson trois fois de chaque côté, jusqu'à l'arête.",
+   "Mélangez l'ail haché, le persil ciselé, 2 c. à s. d'huile, du sel et du poivre. Garnissez l'intérieur du poisson et les incisions.",
+   "Grillez 10 minutes de chaque côté sur braises moyennes, ou au four à 220°C.",
+   "À la sortie du gril, arrosez généreusement d'huile crue et de jus de citron.",
+   "Servez immédiatement, avec une salade fraîche."
+  ],
+  "conseil": "L'huile versée à cru sur le poisson brûlant libère tous ses arômes : ne la mettez jamais avant la cuisson."
+ },
+ {
+  "id": "fenouil-orange",
+  "gamme": "sun",
+  "categorie": "salade",
+  "temps": "court",
+  "minutes": 15,
+  "niveau": "facile",
+  "image": "assets/img/recette-sun-fenouil-orange.webp",
+  "titre": "Salade de fenouil, orange et olives",
+  "resume": "Croquante, acidulée, lumineuse. Une salade d'hiver méditerranéenne qui tient sur trois ingrédients et une bonne huile.",
+  "duree": "15 min",
+  "personnes": "4 personnes",
+  "infos": [
+   [
+    "Pour",
+    "4 personnes"
+   ],
+   [
+    "Préparation",
+    "15 min"
+   ],
+   [
+    "Cuisson",
+    "Sans cuisson"
+   ],
+   [
+    "Niveau",
+    "Facile"
+   ]
+  ],
+  "ingredients": [
+   "2 bulbes de fenouil",
+   "2 oranges",
+   "12 olives noires Chemlali",
+   "Quelques feuilles de menthe fraîche",
+   "3 c. à s. d'Orzeta Sun",
+   "1 c. à s. de jus de citron",
+   "Fleur de sel, poivre du moulin"
+  ],
+  "etapes": [
+   "Émincez le fenouil le plus finement possible, idéalement à la mandoline. Réservez quelques pluches vertes.",
+   "Pelez les oranges à vif et levez les suprêmes au-dessus d'un bol pour récupérer le jus.",
+   "Mélangez le fenouil avec le jus d'orange recueilli, le citron et l'huile d'olive.",
+   "Dressez en dôme, répartissez les suprêmes, les olives et la menthe.",
+   "Terminez par la fleur de sel, un tour de moulin et servez bien frais."
+  ],
+  "conseil": "Laissez le fenouil mariner 10 minutes dans l'huile et le citron : il s'attendrit sans perdre son croquant."
+ },
+ {
+  "id": "poulpe",
+  "gamme": "grove",
+  "categorie": "plat",
+  "temps": "long",
+  "minutes": 90,
+  "niveau": "intermediaire",
+  "image": "assets/img/recette-grove-poulpe.webp",
+  "titre": "Poulpe grillé, citron et persil",
+  "resume": "Tendre à l'intérieur, caramélisé à l'extérieur. Un plat de bord de mer qui demande une huile de caractère.",
+  "duree": "1 h 30",
+  "personnes": "4 personnes",
+  "infos": [
+   [
+    "Pour",
+    "4 personnes"
+   ],
+   [
+    "Préparation",
+    "20 min"
+   ],
+   [
+    "Cuisson",
+    "1 h 10"
+   ],
+   [
+    "Niveau",
+    "Intermédiaire"
+   ]
+  ],
+  "ingredients": [
+   "1 poulpe de 1,2 kg, nettoyé",
+   "1 oignon",
+   "1 feuille de laurier",
+   "4 gousses d'ail",
+   "1 bouquet de persil plat",
+   "1 citron",
+   "5 c. à s. d'Orzeta Grove",
+   "Piment doux en poudre, sel"
+  ],
+  "etapes": [
+   "Plongez le poulpe dans une grande eau frémissante avec l'oignon et le laurier. Laissez cuire 45 min à 1 h : la pointe d'un couteau doit entrer sans résistance.",
+   "Égouttez, laissez tiédir puis séparez les tentacules.",
+   "Badigeonnez-les d'huile et grillez-les 3 à 4 minutes par face, jusqu'à ce que les ventouses caramélisent.",
+   "Dressez, parsemez d'ail émincé, de persil ciselé et d'une pincée de piment doux.",
+   "Arrosez généreusement d'huile crue et de citron juste avant de servir."
+  ],
+  "conseil": "Ne salez jamais l'eau de cuisson du poulpe : elle durcit la chair. Le sel vient à la fin."
+ },
+ {
+  "id": "bruschetta",
+  "gamme": "grove",
+  "categorie": "aperitif",
+  "temps": "court",
+  "minutes": 20,
+  "niveau": "facile",
+  "image": "assets/img/recette-grove-bruschetta.webp",
+  "titre": "Bruschetta tomate & basilic",
+  "resume": "Quatre ingrédients, aucun endroit où se cacher. C'est exactement pour ça que la bruschetta est le meilleur test d'une huile d'olive.",
+  "duree": "20 min",
+  "personnes": "4 personnes",
+  "infos": [
+   [
+    "Pour",
+    "4 personnes"
+   ],
+   [
+    "Préparation",
+    "15 min"
+   ],
+   [
+    "Cuisson",
+    "5 min"
+   ],
+   [
+    "Niveau",
+    "Facile"
+   ]
+  ],
+  "ingredients": [
+   "8 tranches de pain de campagne",
+   "4 tomates mûres",
+   "2 gousses d'ail",
+   "Une dizaine de feuilles de basilic",
+   "5 c. à s. d'Orzeta Grove",
+   "Fleur de sel, poivre"
+  ],
+  "etapes": [
+   "Concassez les tomates en petits dés, salez et laissez égoutter 10 minutes dans une passoire.",
+   "Grillez les tranches de pain jusqu'à obtenir des marques nettes et une surface bien sèche.",
+   "Frottez chaque tranche encore chaude avec une demi-gousse d'ail.",
+   "Répartissez les tomates égouttées et le basilic déchiré à la main.",
+   "Arrosez généreusement d'huile, fleur de sel, poivre, et servez aussitôt."
+  ],
+  "conseil": "Le pain doit être grillé, pas séché : une croûte marquée et un cœur encore moelleux qui absorbe l'huile."
+ },
+ {
+  "id": "agneau",
+  "gamme": "grove",
+  "categorie": "plat",
+  "temps": "long",
+  "minutes": 90,
+  "niveau": "intermediaire",
+  "image": "assets/img/recette-grove-agneau.webp",
+  "titre": "Gigot d'agneau rôti aux herbes",
+  "resume": "Le plat du dimanche. L'ail, le romarin et une huile corsée forment la croûte parfumée qui protège la chair.",
+  "duree": "1 h 30",
+  "personnes": "6 personnes",
+  "infos": [
+   [
+    "Pour",
+    "6 personnes"
+   ],
+   [
+    "Préparation",
+    "20 min"
+   ],
+   [
+    "Cuisson",
+    "1 h 10"
+   ],
+   [
+    "Niveau",
+    "Intermédiaire"
+   ]
+  ],
+  "ingredients": [
+   "1 gigot d'agneau de 2 kg",
+   "8 gousses d'ail",
+   "4 branches de romarin",
+   "Quelques branches de thym",
+   "6 c. à s. d'Orzeta Grove",
+   "Gros sel, poivre concassé"
+  ],
+  "etapes": [
+   "Sortez la viande du réfrigérateur 1 heure avant. Préchauffez le four à 220°C.",
+   "Piquez l'ail en lamelles dans la chair, frottez tout le gigot d'huile, puis d'herbes, de sel et de poivre.",
+   "Enfournez 20 minutes à 220°C pour saisir, puis baissez à 180°C et poursuivez 50 minutes pour une cuisson rosée.",
+   "Arrosez du jus de cuisson toutes les 20 minutes.",
+   "Laissez reposer 15 minutes sous une feuille d'aluminium avant de trancher, puis finissez d'un filet d'huile crue."
+  ],
+  "conseil": "Le repos n'est pas optionnel : c'est lui qui redistribue les jus et rend la viande moelleuse."
+ },
+ {
+  "id": "caprese",
+  "gamme": "organic",
+  "categorie": "entree",
+  "temps": "court",
+  "minutes": 10,
+  "niveau": "facile",
+  "image": "assets/img/recette-organic-caprese.webp",
+  "titre": "Caprese à l'huile d'olive",
+  "resume": "Tomate, mozzarella, basilic. Rien de plus. Ici l'huile n'accompagne pas le plat : elle en fait partie.",
+  "duree": "10 min",
+  "personnes": "2 personnes",
+  "infos": [
+   [
+    "Pour",
+    "2 personnes"
+   ],
+   [
+    "Préparation",
+    "10 min"
+   ],
+   [
+    "Cuisson",
+    "Sans cuisson"
+   ],
+   [
+    "Niveau",
+    "Facile"
+   ]
+  ],
+  "ingredients": [
+   "3 tomates bien mûres",
+   "1 mozzarella di bufala de 250 g",
+   "Une dizaine de feuilles de basilic",
+   "3 c. à s. d'Orzeta Organic",
+   "Fleur de sel, poivre du moulin"
+  ],
+  "etapes": [
+   "Sortez la mozzarella du réfrigérateur 20 minutes avant : froide, elle n'a aucun goût.",
+   "Coupez tomates et mozzarella en rondelles régulières d'environ 1 cm.",
+   "Disposez-les en les faisant se chevaucher, en glissant une feuille de basilic entre chaque.",
+   "Arrosez d'huile crue en filet continu.",
+   "Fleur de sel, poivre, et à table immédiatement."
+  ],
+  "conseil": "Salez les tomates 5 minutes avant de dresser : elles rendent un jus qui se mélange à l'huile et forme la sauce."
+ },
+ {
+  "id": "houmous",
+  "gamme": "organic",
+  "categorie": "aperitif",
+  "temps": "long",
+  "minutes": 70,
+  "niveau": "facile",
+  "image": "assets/img/recette-organic-houmous.webp",
+  "titre": "Houmous crémeux à l'huile d'olive",
+  "resume": "Le sillon d'huile au centre n'est pas une décoration : c'est la moitié du goût.",
+  "duree": "1 h 10",
+  "personnes": "4 personnes",
+  "infos": [
+   [
+    "Pour",
+    "4 personnes"
+   ],
+   [
+    "Préparation",
+    "10 min"
+   ],
+   [
+    "Cuisson",
+    "1 h"
+   ],
+   [
+    "Niveau",
+    "Facile"
+   ]
+  ],
+  "ingredients": [
+   "250 g de pois chiches secs (ou 500 g cuits)",
+   "3 c. à s. de tahini",
+   "1 citron",
+   "1 gousse d'ail",
+   "5 c. à s. d'Orzeta Organic",
+   "Cumin, paprika",
+   "Sel"
+  ],
+  "etapes": [
+   "Faites tremper les pois chiches 12 heures, puis cuisez-les 1 heure jusqu'à ce qu'ils s'écrasent entre deux doigts.",
+   "Mixez-les avec le tahini, l'ail, le jus de citron, 3 c. à s. d'huile et un peu d'eau de cuisson, jusqu'à obtenir une texture parfaitement lisse.",
+   "Salez, rectifiez en citron.",
+   "Dressez dans une assiette creuse en creusant un sillon en spirale avec le dos d'une cuillère.",
+   "Remplissez le sillon d'huile crue, saupoudrez de paprika et de cumin, ajoutez quelques pois chiches entiers."
+  ],
+  "conseil": "Ajoutez l'eau de cuisson tiède petit à petit pendant le mixage : c'est le secret d'un houmous aérien."
+ },
+ {
+  "id": "tartare-saumon",
+  "gamme": "organic",
+  "categorie": "entree",
+  "temps": "court",
+  "minutes": 20,
+  "niveau": "facile",
+  "image": "assets/img/recette-organic-tartare-saumon.webp",
+  "titre": "Tartare de saumon, citron et huile d'olive",
+  "resume": "Pas de mayonnaise, pas de crème. L'huile d'olive tient lieu de sauce, donc elle doit être irréprochable.",
+  "duree": "20 min",
+  "personnes": "2 personnes",
+  "infos": [
+   [
+    "Pour",
+    "2 personnes"
+   ],
+   [
+    "Préparation",
+    "20 min"
+   ],
+   [
+    "Cuisson",
+    "Sans cuisson"
+   ],
+   [
+    "Niveau",
+    "Facile"
+   ]
+  ],
+  "ingredients": [
+   "300 g de filet de saumon extra-frais, sans peau",
+   "1 échalote",
+   "Quelques brins d'aneth",
+   "1 citron (zeste et jus)",
+   "3 c. à s. d'Orzeta Organic",
+   "Baies roses, fleur de sel, poivre"
+  ],
+  "etapes": [
+   "Placez le saumon 20 minutes au congélateur : il se taille beaucoup plus net.",
+   "Coupez-le au couteau en cubes réguliers de 5 mm. Surtout pas de mixeur.",
+   "Mélangez avec l'échalote ciselée finement, l'aneth, le zeste et 1 c. à s. de jus de citron, puis l'huile.",
+   "Assaisonnez et moulez à l'aide d'un cercle au centre de l'assiette.",
+   "Terminez par un filet d'huile crue et quelques baies roses, servez aussitôt."
+  ],
+  "conseil": "Assaisonnez au dernier moment : le citron « cuit » le poisson et le fait blanchir s'il attend trop."
+ }
+]
