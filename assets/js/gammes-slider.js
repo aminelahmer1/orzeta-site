@@ -229,6 +229,10 @@
     section.classList.toggle('mobile', estMobile);
     h = section.clientHeight;                       // la hauteur change avec la classe mobile
     var haut = estMobile ? 92 : 104;                // place réservée aux onglets
+    // Page Produits : l'en-tête transparent est posé sur le slider, on lui réserve sa hauteur
+    if (document.body.classList.contains('page-produits')) {
+      haut += parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--entete-h')) || 0;
+    }
     var bas = estMobile ? 140 : 150;                // place réservée à la devise et au bouton
     U = estMobile
       ? Math.max(0.15, Math.min(w / 600, (h - haut - bas) / 720))
@@ -294,6 +298,7 @@
   function majTheme(index) {
     var g = GAMMES[index];
     section.setAttribute('data-ton', g.ton);
+    if (document.body.classList.contains('page-produits')) { document.body.setAttribute('data-entete', g.ton === 'clair' ? 'encre' : 'blanc'); }
     section.setAttribute('data-gamme', g.cle);
     section.style.setProperty('--gs-fond-cta', g.couleurCta);
     devises.forEach(function (d) { d.classList.toggle('active', d.getAttribute('data-gamme') === g.cle); });

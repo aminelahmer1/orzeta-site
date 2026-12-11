@@ -9,6 +9,11 @@ function gabarit_debut() {
     if ($PAGE === 'recette') { $ogImage = url_absolue($GLOBALS['RECETTES_PAR_ID'][$PARAM]['image'], 'fr'); }
     $theme = $PAGE === 'gamme' ? $GAMMES[$PARAM]['fond'] : '#F6EEE2';
     $navActive = in_array($PAGE, ['gamme'], true) ? 'produits' : ($PAGE === 'recette' ? 'recettes' : $PAGE);
+    // En-tête transparent posé sur la photo / la couleur du haut de page :
+    // "blanc" = texte clair sur fond foncé, "encre" = texte foncé sur fond clair, "plein" = barre crème classique.
+    if (in_array($PAGE, ['accueil', 'produits', 'recettes', 'histoire'], true)) { $modeEntete = 'blanc'; }
+    elseif ($PAGE === 'gamme') { $modeEntete = $GAMMES[$PARAM]['ton'] === 'clair' ? 'encre' : 'blanc'; }
+    else { $modeEntete = 'plein'; }
 ?><!DOCTYPE html>
 <html lang="<?= e($LANGUE) ?>" dir="<?= $dir ?>">
 <head>
@@ -55,6 +60,7 @@ function gabarit_debut() {
             'description' => "Marque tunisienne d'huiles d'olive vierge extra : Sun, Grove et Organic.",
             'email' => 'contact@orzeta.com',
             'telephone' => '+216 92 300 800',
+            'sameAs' => array_column(reseaux(), 2),
             'address' => [
                 '@type' => 'PostalAddress',
                 'streetAddress' => 'Zen Building, Rue du Lac Tchad, Les Berges du Lac I',
@@ -67,13 +73,13 @@ function gabarit_debut() {
     ],
 ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?></script>
 </head>
-<body class="page-<?= e($PAGE) ?>">
+<body class="page-<?= e($PAGE) ?>" data-entete="<?= $modeEntete ?>">
 <a class="lien-evitement" href="#contenu"><?= te('Aller au contenu principal') ?></a>
 
 <header class="entete" id="entete">
   <div class="entete-int">
     <a class="logo" href="<?= e(url('')) ?>" aria-label="Orzeta — <?= te('Accueil') ?>">
-      <img src="<?= e(base()) ?>assets/images/logo-orzeta-orange.png" alt="Orzeta" width="112" height="56">
+      <img src="<?= e(base()) ?>assets/images/logo-orzeta-orange.png" alt="Orzeta" width="480" height="370">
     </a>
     <nav class="nav" aria-label="<?= te('Menu principal') ?>">
       <a href="<?= e(url('produits')) ?>"<?= $navActive === 'produits' ? ' aria-current="page"' : '' ?>><?= te('Nos Produits') ?></a>
@@ -130,6 +136,11 @@ function gabarit_fin() {
       <img src="<?= e(base()) ?>assets/images/logo-orzeta-orange.png" alt="Orzeta" width="128" height="64" loading="lazy">
       <p class="pied-devise"><?= te("La nature l'a perfectionnée. Nous l'avons mise en bouteille.") ?></p>
       <p class="pied-petit"><?= te('Née en Tunisie · Faite pour le monde') ?></p>
+      <ul class="pied-reseaux">
+        <?php foreach (reseaux() as $r): ?>
+        <li><a href="<?= e($r[2]) ?>" target="_blank" rel="noopener" aria-label="<?= e($r[1]) ?>" title="<?= e($r[1]) ?>"><?= icone($r[0]) ?></a></li>
+        <?php endforeach; ?>
+      </ul>
     </div>
     <div class="pied-col">
       <h2><?= te('Nos Produits') ?></h2>
@@ -156,6 +167,7 @@ function gabarit_fin() {
 </footer>
 
 <script src="<?= e(asset('assets/js/site.js')) ?>" defer></script>
+<script src="<?= e(asset('assets/js/animations.js')) ?>" defer></script>
 <?php if (in_array($PAGE, ['accueil', 'produits'], true)): ?>
 <script src="<?= e(asset('assets/js/gammes-slider.js')) ?>" defer></script>
 <?php endif; ?>

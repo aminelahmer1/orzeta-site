@@ -16,7 +16,12 @@
   <a class="hero-defiler" href="#manifeste" aria-label="<?= te('Découvrir') ?>"><span></span></a>
 </section>
 
+<?php bandeau_defilant('orange', -2, 'var(--vert)'); ?>
+
 <section class="manifeste" id="manifeste">
+  <img class="flotte-deco deco-feuille" src="<?= e(base()) ?>assets/images/gammes/feuille.svg" alt="" data-vitesse="0.18" aria-hidden="true">
+  <img class="flotte-deco deco-olive" src="<?= e(base()) ?>assets/images/gammes/olive-verte.svg" alt="" data-vitesse="-0.12" aria-hidden="true">
+  <img class="flotte-deco deco-olive-floue" src="<?= e(base()) ?>assets/images/gammes/olive-noire.svg" alt="" data-vitesse="0.3" aria-hidden="true">
   <div class="conteneur manifeste-grille">
     <div class="manifeste-titre revele">
       <span class="surtitre surtitre-orange"><?= te("L'Histoire Orzeta") ?></span>
@@ -37,14 +42,6 @@
 
 <?php slider_gammes(); ?>
 
-<section class="section section-creme">
-  <div class="conteneur">
-    <?php titre_section('La Collection', 'Une origine. Trois expressions.', "D'une même terre baignée de soleil naissent trois expressions distinctes, qui révèlent chacune une facette de notre héritage oléicole.", 'centre'); ?>
-    <div class="grille-3 revele-groupe">
-      <?php foreach ($GAMMES as $g) { carte_gamme($g); } ?>
-    </div>
-  </div>
-</section>
 
 <section class="section">
   <div class="conteneur">
@@ -52,8 +49,10 @@
       <?php titre_section('La cuisine Orzeta', 'Sublimez chaque plat', 'Des recettes méditerranéennes pour tirer le meilleur de chaque huile. Des gestes simples, des produits justes.'); ?>
       <a class="bouton bouton-contour" href="<?= e(url('recettes')) ?>"><?= te('Voir toutes les recettes') ?> <?= icone('fleche', 'ico ico-petit ico-dir') ?></a>
     </div>
-    <div class="grille-3 revele-groupe">
-      <?php foreach (['daurade', 'poulpe', 'caprese'] as $id) { carte_recette($RECETTES_PAR_ID[$id]); } ?>
+    <div class="mosaique revele-groupe">
+      <?php tuile_recette($RECETTES_PAR_ID['daurade'], true); ?>
+      <?php tuile_recette($RECETTES_PAR_ID['poulpe']); ?>
+      <?php tuile_recette($RECETTES_PAR_ID['caprese']); ?>
     </div>
   </div>
 </section>

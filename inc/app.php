@@ -94,10 +94,24 @@ function icone($nom, $classe = 'ico') {
         'coeur'     => '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
         'bouclier'  => '<path d="M12 3l7 3v5c0 4.6-3 8.3-7 10-4-1.7-7-5.4-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/>',
         'soleil'    => '<circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/>',
+        'linkedin'  => '<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 10.5V16M8 7.6v.1M11.5 16v-5.5M11.5 13c0-1.6 1-2.6 2.3-2.6s2.2.9 2.2 2.6V16"/>',
+        'x'         => '<path d="M4.5 4h4l11 16h-4z"/><path d="M19.5 4l-6.3 7.2M4.5 20l6.3-7.2"/>',
+        'facebook'  => '<path d="M14 21v-7.5h2.6l.4-3H14V8.8c0-.9.3-1.5 1.5-1.5H17V4.6c-.3 0-1.2-.1-2.2-.1-2.2 0-3.8 1.3-3.8 3.8v2.2H8.5v3H11V21"/>',
+        'instagram' => '<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="3.8"/><path d="M17 7v.1"/>',
         'zoom'      => '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8.5v5M8.5 11h5"/>',
     ];
     if (!isset($I[$nom])) { return ''; }
     return '<svg class="' . e($classe) . '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' . $I[$nom] . '</svg>';
+}
+
+/** Réseaux sociaux : [icône, nom, lien]. */
+function reseaux() {
+    return [
+        ['instagram', 'Instagram', 'https://www.instagram.com/orzeta_official/'],
+        ['facebook', 'Facebook', 'https://www.facebook.com/profile.php?id=61592980053686'],
+        ['linkedin', 'LinkedIn', 'https://www.linkedin.com/company/orzeta'],
+        ['x', 'X (Twitter)', 'https://x.com/Orzeta__'],
+    ];
 }
 
 /* ---- Routage : quelle page afficher pour une adresse ---- */

@@ -21,6 +21,7 @@
     if (!menu || menu.hidden) { return; }
     menu.hidden = true;
     menuBouton.setAttribute('aria-expanded', 'false');
+    if (entete) { entete.classList.remove('menu-ouvert'); }
     document.body.style.overflow = '';
   }
   if (menuBouton && menu) {
@@ -28,6 +29,7 @@
       var ouvrir = menu.hidden;
       menu.hidden = !ouvrir;
       menuBouton.setAttribute('aria-expanded', ouvrir ? 'true' : 'false');
+      if (entete) { entete.classList.toggle('menu-ouvert', ouvrir); }
       document.body.style.overflow = ouvrir ? 'hidden' : '';
     });
     window.addEventListener('resize', function () { if (window.innerWidth > 1080) { fermerMenu(); } });
@@ -109,47 +111,115 @@
   /* 6. Filtres des recettes --------------------------------------- */
   var filtres = $('#filtres');
   if (filtres) {
-    var cartes = $$('#recettes-grille .carte-recette');
+    var cartes = $$('#recettes-grille .tuile');
+    var groupes = $$('.filtre', filtres);
     var actifs = {};
-    $$('.filtre-groupe', filtres).forEach(function (g) {
-      var choisi = $('[aria-pressed="true"]', g);
+    var iconeFermer = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+    groupes.forEach(function (g) {
+      var choisi = $('.filtre-option[aria-pressed="true"]', g);
       actifs[g.getAttribute('data-groupe')] = choisi ? choisi.getAttribute('data-valeur') : 'all';
     });
-    var correspond = function (carte, sauf) {
-      return Object.keys(actifs).every(function (cle) {
-        return cle === sauf || actifs[cle] === 'all' || carte.getAttribute('data-' + cle) === actifs[cle];
+    var correspond = function (carte, sauf, cle, valeur) {
+      return Object.keys(actifs).every(function (k) {
+        var v = (k === sauf) ? valeur : actifs[k];
+        return v === 'all' || carte.getAttribute('data-' + k) === v;
+      });
+    };
+    var fermer = function (sauf) {
+      groupes.forEach(function (g) {
+        if (g === sauf) { return; }
+        g.classList.remove('ouvert');
+        $('.filtre-bouton', g).setAttribute('aria-expanded', 'false');
       });
     };
     var appliquer = function () {
       var n = 0;
-      cartes.forEach(function (c) { var ok = correspond(c); c.classList.toggle('masquee', !ok); if (ok) { n++; } });
+      cartes.forEach(function (c) {
+        var ok = correspond(c);
+        c.classList.toggle('masquee', !ok);
+        c.classList.remove('bento-grande', 'bento-droite');
+        if (!ok) { return; }
+        // rythme « magazine » : une grande photo toutes les 6 recettes, à gauche puis à droite
+        if (n % 6 === 0) { c.classList.add('bento-grande'); if (Math.floor(n / 6) % 2) { c.classList.add('bento-droite'); } }
+        c.style.setProperty('--d', (n % 6) * 70 + 'ms');
+        c.style.animation = 'none'; void c.offsetWidth; c.style.animation = '';
+        n++;
+      });
       $('#recettes-nombre').textContent = n;
       $('#recettes-vide').hidden = n > 0;
-      $('#filtres-reset').hidden = Object.keys(actifs).every(function (k) { return actifs[k] === 'all'; });
-      // désactive les choix qui ne donneraient aucune recette
-      $$('.filtre-groupe', filtres).forEach(function (g) {
+      var resume = $('#filtres-actifs');
+      resume.innerHTML = '';
+      groupes.forEach(function (g) {
         var cle = g.getAttribute('data-groupe');
-        $$('.puce', g).forEach(function (p) {
-          var v = p.getAttribute('data-valeur');
-          if (v === 'all') { return; }
-          p.disabled = !cartes.some(function (c) { return correspond(c, cle) && c.getAttribute('data-' + cle) === v; });
+        var choisi = null;
+        $$('.filtre-option', g).forEach(function (o) {
+          var v = o.getAttribute('data-valeur');
+          var total = cartes.filter(function (c) { return correspond(c, cle, cle, v); }).length;
+          $('.filtre-compte', o).textContent = total;
+          o.disabled = (total === 0 && v !== 'all');
+          var oui = (v === actifs[cle]);
+          o.setAttribute('aria-pressed', oui ? 'true' : 'false');
+          if (oui) { choisi = o; }
         });
+        g.classList.toggle('actif', actifs[cle] !== 'all');
+        if (choisi) { $('.filtre-valeur', g).textContent = choisi.getAttribute('data-libelle'); }
+        if (actifs[cle] !== 'all' && choisi) {
+          var puce = document.createElement('button');
+          puce.type = 'button';
+          puce.className = 'puce-active';
+          puce.setAttribute('data-groupe', cle);
+          puce.innerHTML = '<span></span>' + iconeFermer;
+          puce.firstChild.textContent = choisi.getAttribute('data-libelle');
+          resume.appendChild(puce);
+        }
       });
+      $('#filtres-reset').hidden = Object.keys(actifs).every(function (k) { return actifs[k] === 'all'; });
     };
     filtres.addEventListener('click', function (e) {
-      var p = e.target.closest('.puce');
-      if (!p || p.disabled) { return; }
-      var g = p.closest('.filtre-groupe');
-      actifs[g.getAttribute('data-groupe')] = p.getAttribute('data-valeur');
-      $$('.puce', g).forEach(function (x) { x.setAttribute('aria-pressed', x === p ? 'true' : 'false'); });
-      appliquer();
+      var bouton = e.target.closest('.filtre-bouton');
+      if (bouton) {
+        var g = bouton.closest('.filtre');
+        var ouvrir = !g.classList.contains('ouvert');
+        fermer(g);
+        g.classList.toggle('ouvert', ouvrir);
+        bouton.setAttribute('aria-expanded', ouvrir ? 'true' : 'false');
+        if (ouvrir) { var sel = $('.filtre-option[aria-pressed="true"]', g); if (sel) { sel.focus(); } }
+        return;
+      }
+      var o = e.target.closest('.filtre-option');
+      if (o && !o.disabled) {
+        var groupe = o.closest('.filtre');
+        actifs[groupe.getAttribute('data-groupe')] = o.getAttribute('data-valeur');
+        fermer(null);
+        appliquer();
+        $('.filtre-bouton', groupe).focus();
+        return;
+      }
+      var p = e.target.closest('.puce-active');
+      if (p) { actifs[p.getAttribute('data-groupe')] = 'all'; appliquer(); }
+    });
+    document.addEventListener('click', function (e) { if (!filtres.contains(e.target)) { fermer(null); } });
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape') { return; }
+      var ouvert = $('.filtre.ouvert', filtres);
+      if (ouvert) { fermer(null); $('.filtre-bouton', ouvert).focus(); }
     });
     $('#filtres-reset').addEventListener('click', function () {
       Object.keys(actifs).forEach(function (k) { actifs[k] = 'all'; });
-      $$('.puce', filtres).forEach(function (x) { x.setAttribute('aria-pressed', x.getAttribute('data-valeur') === 'all' ? 'true' : 'false'); });
       appliquer();
     });
     appliquer();
+  }
+
+  /* 6 bis. Comparatif (mobile) : une gamme à la fois ------------- */
+  var cmp = $('.cmp');
+  if (cmp) {
+    $$('.cmp-onglet').forEach(function (o) {
+      o.addEventListener('click', function () {
+        cmp.setAttribute('data-actif', o.getAttribute('data-g'));
+        $$('.cmp-onglet').forEach(function (x) { x.setAttribute('aria-selected', x === o ? 'true' : 'false'); });
+      });
+    });
   }
 
   /* 7. Formulaire de contact -------------------------------------- */

@@ -89,3 +89,41 @@ function gouttes($n) {
     }
     return $h . '</span>';
 }
+
+/** Bandeau qui défile en continu (accueil, produits). $ton : orange ou vert. */
+function bandeau_defilant($ton = 'orange', $angle = -2, $fond = 'var(--creme)') {
+    $mots = ["Huile d'olive vierge extra", 'Extraction à froid', 'Origine Tunisie', 'Sun Signature', 'Grove Signature', 'Organic Signature'];
+    $ligne = '';
+    foreach ($mots as $i => $m) {
+        $ligne .= '<span class="defilant-mot' . ($i % 2 ? ' defilant-contour' : '') . '">' . te($m) . '</span>'
+                . '<span class="defilant-sep" aria-hidden="true">' . icone('feuille') . '</span>';
+    }
+?>
+<div class="defilant-zone" aria-hidden="true" style="background:<?= e($fond) ?>">
+  <div class="defilant defilant-<?= e($ton) ?>" style="--angle:<?= (float) $angle ?>deg">
+    <div class="defilant-piste"><div class="defilant-groupe"><?= $ligne ?></div><div class="defilant-groupe"><?= $ligne ?></div></div>
+  </div>
+</div>
+<?php
+}
+
+/** Tuile « magazine » de l'accueil : photo pleine, texte posé dessus. */
+function tuile_recette($r, $grande = false, $avecFiltres = false) {
+    global $GAMMES;
+    $attrs = $avecFiltres
+        ? ' data-gamme="' . e($r['gamme']) . '" data-categorie="' . e($r['categorie']) . '" data-temps="' . e($r['temps']) . '" data-niveau="' . e($r['niveau']) . '"'
+        : '';
+?>
+<a class="tuile<?= $grande ? ' tuile-grande' : '' ?> tuile-<?= e($r['gamme']) ?>" href="<?= e(url('recettes/' . $r['id'])) ?>"<?= $attrs ?>>
+  <img src="<?= e(base() . $r['image']) ?>" alt="<?= te($r['titre']) ?>" width="900" height="675" loading="lazy" decoding="async">
+  <span class="tuile-voile" aria-hidden="true"></span>
+  <span class="badge badge-<?= e($r['gamme']) ?>"><?= e($GAMMES[$r['gamme']]['nom']) ?></span>
+  <span class="tuile-texte">
+    <span class="tuile-meta"><?= icone('horloge', 'ico ico-petit') ?><?= te($r['duree']) ?> · <?= te($r['personnes']) ?></span>
+    <span class="tuile-titre"><?= te($r['titre']) ?></span>
+    <?php if ($grande || $avecFiltres): ?><span class="tuile-resume"><?= te($r['resume']) ?></span><?php endif; ?>
+    <span class="tuile-lien"><?= te('Voir la recette') ?> <?= icone('fleche', 'ico ico-petit ico-dir') ?></span>
+  </span>
+</a>
+<?php
+}

@@ -1,16 +1,16 @@
 <?php
 /* ==== Page Recettes : bannière + filtres + grille ==== */
 $FILTRES = [
-    'gamme' => ['Huile', ['all' => 'Toutes les huiles', 'sun' => 'Sun Signature', 'grove' => 'Grove Signature', 'organic' => 'Organic Signature']],
-    'categorie' => ['Catégorie', ['all' => 'Toutes les catégories', 'aperitif' => 'Apéritif', 'entree' => 'Entrée', 'salade' => 'Salade', 'plat' => 'Plat']],
-    'temps' => ['Temps', ['all' => 'Peu importe', 'court' => 'Moins de 30 min', 'moyen' => '30 min à 1 h', 'long' => "Plus d'1 h"]],
-    'niveau' => ['Niveau', ['all' => 'Tous les niveaux', 'facile' => 'Facile', 'intermediaire' => 'Intermédiaire']],
+    'gamme' => ['Huile', 'goutte', ['all' => 'Toutes les huiles', 'sun' => 'Sun Signature', 'grove' => 'Grove Signature', 'organic' => 'Organic Signature']],
+    'categorie' => ['Catégorie', 'couverts', ['all' => 'Toutes les catégories', 'aperitif' => 'Apéritif', 'entree' => 'Entrée', 'salade' => 'Salade', 'plat' => 'Plat']],
+    'temps' => ['Temps', 'horloge', ['all' => 'Peu importe', 'court' => 'Moins de 30 min', 'moyen' => '30 min à 1 h', 'long' => "Plus d'1 h"]],
+    'niveau' => ['Niveau', 'niveau', ['all' => 'Tous les niveaux', 'facile' => 'Facile', 'intermediaire' => 'Intermédiaire']],
 ];
 // Filtre de départ depuis l'adresse (ex : /recettes?gamme=sun depuis une fiche produit)
 $depart = [];
 foreach ($FILTRES as $cle => $f) {
     $v = isset($_GET[$cle]) && is_string($_GET[$cle]) ? $_GET[$cle] : 'all';
-    $depart[$cle] = isset($f[1][$v]) ? $v : 'all';
+    $depart[$cle] = isset($f[2][$v]) ? $v : 'all';
 }
 ?>
 <section class="banniere">
@@ -23,26 +23,39 @@ foreach ($FILTRES as $cle => $f) {
   </div>
 </section>
 
-<section class="section">
+<section class="section section-recettes">
   <div class="conteneur">
     <div class="filtres" id="filtres">
-      <h2 class="filtres-titre"><?= icone('filtre', 'ico ico-petit') ?><?= te('Filtrer les recettes par :') ?></h2>
-      <?php foreach ($FILTRES as $cle => $f): ?>
-      <div class="filtre-groupe" role="group" aria-label="<?= te($f[0]) ?>" data-groupe="<?= $cle ?>">
-        <span class="filtre-nom"><?= te($f[0]) ?></span>
-        <?php foreach ($f[1] as $valeur => $libelle): ?>
-        <button type="button" class="puce" data-valeur="<?= $valeur ?>" aria-pressed="<?= $depart[$cle] === $valeur ? 'true' : 'false' ?>"><?= $valeur === 'all' ? te('Tout') : te($libelle) ?></button>
+      <div class="filtres-barre">
+        <h2 class="filtres-titre"><?= icone('filtre', 'ico') ?><span class="sr-only"><?= te('Filtrer les recettes par :') ?></span></h2>
+        <?php foreach ($FILTRES as $cle => $f): $choix = $depart[$cle]; ?>
+        <div class="filtre<?= $choix !== 'all' ? ' actif' : '' ?>" data-groupe="<?= $cle ?>">
+          <button type="button" class="filtre-bouton" aria-expanded="false" aria-controls="panneau-<?= $cle ?>">
+            <span class="filtre-ico"><?= icone($f[1]) ?></span>
+            <span class="filtre-nom"><?= te($f[0]) ?></span>
+            <span class="filtre-valeur"><?= te($f[2][$choix]) ?></span>
+            <?= icone('chevron', 'ico ico-petit filtre-chevron') ?>
+          </button>
+          <div class="filtre-panneau" id="panneau-<?= $cle ?>" role="group" aria-label="<?= te($f[0]) ?>">
+            <?php foreach ($f[2] as $valeur => $libelle): ?>
+            <button type="button" class="filtre-option" data-valeur="<?= $valeur ?>" data-libelle="<?= te($libelle) ?>" aria-pressed="<?= $choix === $valeur ? 'true' : 'false' ?>">
+              <span class="filtre-option-nom"><?php if ($cle === 'gamme' && $valeur !== 'all'): ?><span class="pastille pastille-<?= $valeur ?>"></span><?php endif; ?><?= te($libelle) ?></span>
+              <span class="filtre-compte"></span>
+            </button>
+            <?php endforeach; ?>
+          </div>
+        </div>
         <?php endforeach; ?>
+        <p class="filtres-nombre" aria-live="polite"><strong id="recettes-nombre"><?= count($RECETTES) ?></strong> <span><?= te('recettes') ?></span></p>
       </div>
-      <?php endforeach; ?>
-      <div class="filtres-bas">
-        <p aria-live="polite"><strong id="recettes-nombre"><?= count($RECETTES) ?></strong> <?= te('recettes') ?></p>
+      <div class="filtres-resume">
+        <div class="filtres-actifs" id="filtres-actifs"></div>
         <button type="button" class="lien-bouton" id="filtres-reset" hidden><?= te('Tout effacer') ?></button>
       </div>
     </div>
 
-    <div class="grille-3 grille-recettes" id="recettes-grille">
-      <?php foreach ($RECETTES as $r) { carte_recette($r, true); } ?>
+    <div class="bento" id="recettes-grille">
+      <?php foreach ($RECETTES as $r) { tuile_recette($r, false, true); } ?>
     </div>
     <p class="vide" id="recettes-vide" hidden><?= te('Aucune recette ne correspond à ces filtres.') ?></p>
   </div>
