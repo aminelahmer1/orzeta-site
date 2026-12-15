@@ -112,6 +112,7 @@ function gabarit_debut() {
     <?php endforeach; ?>
     <a href="<?= e(url('recettes')) ?>"><?= te('Nos Recettes') ?></a>
     <a href="<?= e(url('histoire')) ?>"><?= te('Notre Histoire') ?></a>
+    <a href="<?= e(url('faq')) ?>"><?= te('Questions fréquentes') ?></a>
     <a href="<?= e(url('contact')) ?>"><?= te('Contact') ?></a>
   </nav>
   <div class="menu-mobile-langues">
@@ -152,6 +153,7 @@ function gabarit_fin() {
       <h2><?= te('Découvrir') ?></h2>
       <a href="<?= e(url('recettes')) ?>"><?= te('Nos Recettes') ?></a>
       <a href="<?= e(url('histoire')) ?>"><?= te('Notre Histoire') ?></a>
+      <a href="<?= e(url('faq')) ?>"><?= te('Questions fréquentes') ?></a>
       <a href="<?= e(url('contact')) ?>"><?= te('Devenir partenaire') ?></a>
     </div>
     <div class="pied-col">
@@ -170,6 +172,9 @@ function gabarit_fin() {
 <script src="<?= e(asset('assets/js/animations.js')) ?>" defer></script>
 <?php if (in_array($PAGE, ['accueil', 'produits'], true)): ?>
 <script src="<?= e(asset('assets/js/gammes-slider.js')) ?>" defer></script>
+<?php endif; ?>
+<?php if ($PAGE === 'produits'): ?>
+<script src="<?= e(asset('assets/js/quiz.js')) ?>" defer></script>
 <?php endif; ?>
 </body>
 </html>

@@ -47,7 +47,7 @@ function carte_gamme($g, $titre = 'h3') {
 ?>
 <a class="carte-gamme carte-<?= e($g['cle']) ?>" href="<?= e(url($g['cle'])) ?>">
   <div class="carte-gamme-visuel">
-    <img src="<?= e(base() . image_bouteille($g['cle'])) ?>" alt="<?= e($g['nom']) ?> — <?= te("Huile d'Olive Vierge Extra") ?>" width="190" height="760" loading="lazy" decoding="async">
+    <img src="<?= e(base() . image_bouteille($g['cle'])) ?>" alt="<?= e($g['nom']) ?> — <?= te("Huile d'olive vierge extra tunisienne") ?>" width="190" height="760" loading="lazy" decoding="async">
   </div>
   <div class="carte-gamme-texte">
     <span class="surtitre"><?= te($g['devise']) ?></span>
@@ -125,5 +125,60 @@ function tuile_recette($r, $grande = false, $avecFiltres = false) {
     <span class="tuile-lien"><?= te('Voir la recette') ?> <?= icone('fleche', 'ico ico-petit ico-dir') ?></span>
   </span>
 </a>
+<?php
+}
+
+/** Quiz « Quelle huile pour vous ? » : 3 questions, puis l'huile conseillée.
+    Le calcul se fait dans assets/js/quiz.js ; sans JavaScript, la section reste cachée. */
+function quiz_huile() {
+    global $GAMMES;
+    require ORZETA_RACINE . '/inc/donnees/quiz.php';
+?>
+<section class="section quiz" id="quiz" aria-labelledby="quiz-titre">
+  <div class="conteneur">
+    <div class="titre-section centre">
+      <span class="surtitre"><?= te('Le bon choix') ?></span>
+      <h2 id="quiz-titre"><?= te('Quelle huile pour vous ?') ?></h2>
+      <p><?= te('Trois questions, et nous vous conseillons l’huile Orzeta qui vous ressemble.') ?></p>
+    </div>
+    <form class="quiz-carte" id="quiz-form" novalidate>
+      <?php foreach ($QUIZ as $n => $q): ?>
+      <fieldset class="quiz-question">
+        <legend><span class="quiz-num"><?= $n + 1 ?></span><?= te($q['question']) ?></legend>
+        <div class="quiz-choix">
+          <?php foreach ($q['reponses'] as $i => $r): ?>
+          <label class="quiz-option">
+            <input type="radio" name="q<?= $n ?>" value="<?= $i ?>" data-points="<?= e(json_encode((object) $r[1])) ?>">
+            <span><?= te($r[0]) ?></span>
+          </label>
+          <?php endforeach; ?>
+        </div>
+      </fieldset>
+      <?php endforeach; ?>
+      <p class="quiz-erreur" id="quiz-erreur" role="alert" hidden><?= te('Répondez aux trois questions pour voir votre huile.') ?></p>
+      <button class="bouton bouton-orange" type="submit"><?= te('Voir mon huile') ?> <?= icone('fleche', 'ico ico-petit ico-dir') ?></button>
+    </form>
+
+    <div class="quiz-resultats" id="quiz-resultats" aria-live="polite">
+      <?php foreach ($GAMMES as $g): ?>
+      <div class="quiz-resultat carte-<?= e($g['cle']) ?>" data-g="<?= e($g['cle']) ?>" hidden tabindex="-1">
+        <div class="quiz-resultat-visuel">
+          <img src="<?= e(base() . image_bouteille($g['cle'])) ?>" alt="<?= e($g['nom']) ?> — <?= te("Huile d'olive vierge extra tunisienne") ?>" width="190" height="760" loading="lazy" decoding="async">
+        </div>
+        <div class="quiz-resultat-texte">
+          <span class="surtitre"><?= te('Votre huile') ?></span>
+          <h3><?= e($g['nom']) ?></h3>
+          <p><?= te($QUIZ_RAISONS[$g['cle']]) ?></p>
+          <div class="quiz-actions">
+            <a class="bouton bouton-plein" href="<?= e(url($g['cle'])) ?>"><?= te('Voir la fiche') ?> <?= icone('fleche', 'ico ico-petit ico-dir') ?></a>
+            <a class="lien-fleche" href="<?= e(url('recettes')) ?>?gamme=<?= e($g['cle']) ?>"><?= te('Ses recettes') ?></a>
+            <button class="lien-bouton quiz-refaire" type="button"><?= te('Recommencer') ?></button>
+          </div>
+        </div>
+      </div>
+      <?php endforeach; ?>
+    </div>
+  </div>
+</section>
 <?php
 }

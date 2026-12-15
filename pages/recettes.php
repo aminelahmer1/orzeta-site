@@ -14,11 +14,11 @@ foreach ($FILTRES as $cle => $f) {
 }
 ?>
 <section class="banniere">
-  <img src="<?= e(base()) ?>assets/img/recettes-banniere.webp" alt="" width="1916" height="821" fetchpriority="high">
+  <img src="<?= e(base()) ?>assets/img/recettes-banniere.webp" alt="<?= te("Recettes méditerranéennes à l'huile d'olive : bruschetta, caprese et houmous") ?>" width="1916" height="821" fetchpriority="high">
   <div class="banniere-voile"></div>
   <div class="banniere-texte conteneur">
     <span class="surtitre surtitre-clair apparait"><?= te('À table') ?></span>
-    <h1 class="apparait apparait-2"><?= te('Nos Recettes') ?></h1>
+    <h1 class="apparait apparait-2"><?= te('Nos Recettes') ?><span class="sr-only"> <?= te("— recettes tunisiennes et méditerranéennes à l'huile d'olive") ?></span></h1>
     <p class="apparait apparait-3"><?= te("Des recettes méditerranéennes pensées pour chacune de nos trois huiles. Des gestes simples, des produits justes, et une huile qu'on sent vraiment.") ?></p>
   </div>
 </section>

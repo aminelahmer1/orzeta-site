@@ -1,9 +1,9 @@
 <?php
 /* ==== Page Notre Histoire ==== */
 $CHAPITRES = [
-    ['Depuis l\'Antiquité', 'Des racines plus vieilles que Rome', "Dès l'époque de Carthage, vers 814 av. J.-C., l'olivier s'enracine sur cette terre. Mago, agronome carthaginois, rédige le traité agricole de référence du monde antique — un texte si précieux que Rome le fait traduire après avoir détruit la ville. Sous l'Empire romain, la Tunisie devient l'un des greniers à huile de la Méditerranée : la richesse tirée de l'huile d'olive finance jusqu'à l'amphithéâtre d'El Jem.", 'histoire-racines-antiques'],
-    ['Des arbres toujours vivants', 'Certains oliviers ont vu passer 25 siècles', "Près d'El Haouaria, au Cap Bon, un olivier planté à l'époque carthaginoise produit encore aujourd'hui — environ 2 500 ans d'âge. Dans le Sahel, les terrasses d'irrigation traditionnelles « meskat », conçues il y a des siècles, fonctionnent toujours. Cette continuité vivante est rare : peu de cultures au monde peuvent se targuer d'un tel héritage encore en production.", 'histoire-arbre-centenaire'],
-    ['Le terroir de Sfax', 'Un sol aride, une olive généreuse', "À Sfax, les oliviers poussent espacés, sur un sol sec et sablonneux, sans irrigation — une conduite exigeante qui concentre les arômes. C'est le territoire de la Chemlali, variété dorée et douce qui domine le centre et le sud du pays, aux côtés de la Chetoui, plus poivrée, cultivée au nord.", 'histoire-terroir-sfax'],
+    ['Depuis l\'Antiquité', 'Des racines plus vieilles que Rome', "Dès l'époque de Carthage, vers 814 av. J.-C., l'olivier s'enracine sur cette terre. Mago, agronome carthaginois, rédige le traité agricole de référence du monde antique — un texte si précieux que Rome le fait traduire après avoir détruit la ville. Sous l'Empire romain, la Tunisie devient l'un des greniers à huile de la Méditerranée : la richesse tirée de l'huile d'olive finance jusqu'à l'amphithéâtre d'El Jem.", 'histoire-racines-antiques', 'Oliviers parmi des vestiges antiques en Tunisie'],
+    ['Des arbres toujours vivants', 'Certains oliviers ont vu passer 25 siècles', "Près d'El Haouaria, au Cap Bon, un olivier planté à l'époque carthaginoise produit encore aujourd'hui — environ 2 500 ans d'âge. Dans le Sahel, les terrasses d'irrigation traditionnelles « meskat », conçues il y a des siècles, fonctionnent toujours. Cette continuité vivante est rare : peu de cultures au monde peuvent se targuer d'un tel héritage encore en production.", 'histoire-arbre-centenaire', 'Olivier centenaire près de ruines anciennes'],
+    ['Le terroir de Sfax', 'Un sol aride, une olive généreuse', "À Sfax, les oliviers poussent espacés, sur un sol sec et sablonneux, sans irrigation — une conduite exigeante qui concentre les arômes. C'est le territoire de la Chemlali, variété dorée et douce qui domine le centre et le sud du pays, aux côtés de la Chetoui, plus poivrée, cultivée au nord.", 'histoire-terroir-sfax', 'Oliveraie de Sfax, arbres espacés sur un sol sec'],
 ];
 $CHIFFRES = [
     ['80', '', "millions d'oliviers"],
@@ -26,11 +26,11 @@ function rang($n, $suffixe) {
 }
 ?>
 <section class="banniere banniere-haute">
-  <img class="zoom-lent" src="<?= e(base()) ?>assets/img/histoire-ouverture.webp" alt="" width="1920" height="1280" fetchpriority="high">
+  <img class="zoom-lent" src="<?= e(base()) ?>assets/img/histoire-ouverture.webp" alt="<?= te('Olivier au coucher du soleil dans une oliveraie tunisienne') ?>" width="1920" height="1280" fetchpriority="high">
   <div class="banniere-voile"></div>
   <div class="banniere-texte conteneur">
     <span class="surtitre surtitre-clair apparait"><?= te("L'Héritage Orzeta") ?></span>
-    <h1 class="apparait apparait-2"><?= te('Quand le soleil') ?><br><em><?= te("rencontre l'oliveraie.") ?></em></h1>
+    <h1 class="apparait apparait-2"><span class="sr-only"><?= te("Histoire de l'huile d'olive tunisienne :") ?> </span><?= te('Quand le soleil') ?><br><em><?= te("rencontre l'oliveraie.") ?></em></h1>
     <p class="apparait apparait-3"><?= te("Un terroir façonné par plus de deux mille ans d'histoire oléicole, entre la Méditerranée et le soleil tunisien.") ?></p>
   </div>
 </section>
@@ -39,7 +39,7 @@ function rang($n, $suffixe) {
   <div class="conteneur">
     <?php foreach ($CHAPITRES as $i => $c): ?>
     <div class="chapitre<?= $i % 2 ? ' chapitre-inverse' : '' ?> revele">
-      <div class="chapitre-image"><img src="<?= e(base()) ?>assets/img/<?= $c[3] ?>.webp" alt="" width="1600" height="1067" loading="lazy" decoding="async"></div>
+      <div class="chapitre-image"><img src="<?= e(base()) ?>assets/img/<?= $c[3] ?>.webp" alt="<?= te($c[4]) ?>" width="1600" height="1067" loading="lazy" decoding="async"></div>
       <div class="chapitre-texte">
         <span class="chapitre-num">0<?= $i + 1 ?></span>
         <span class="surtitre surtitre-orange"><?= te($c[0]) ?></span>
@@ -65,7 +65,7 @@ function rang($n, $suffixe) {
 
 <section class="section">
   <div class="conteneur bienfaits">
-    <div class="bienfaits-image revele"><img src="<?= e(base()) ?>assets/img/histoire-bienfaits.webp" alt="" width="1400" height="933" loading="lazy" decoding="async"></div>
+    <div class="bienfaits-image revele"><img src="<?= e(base()) ?>assets/img/histoire-bienfaits.webp" alt="<?= te("Huile d'olive vierge extra versée dans un bol, avec pain, tomates et olives") ?>" width="1400" height="933" loading="lazy" decoding="async"></div>
     <div class="bienfaits-texte">
       <?php titre_section('Bien plus qu\'un ingrédient', "Les bienfaits d'une huile vierge extra"); ?>
       <ul class="bienfaits-liste revele-groupe">
@@ -78,7 +78,7 @@ function rang($n, $suffixe) {
 </section>
 
 <section class="tradition">
-  <img src="<?= e(base()) ?>assets/img/histoire-tradition-recolte.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async">
+  <img src="<?= e(base()) ?>assets/img/histoire-tradition-recolte.webp" alt="<?= te('Récolte des olives en Tunisie, en tenue traditionnelle') ?>" width="1536" height="1024" loading="lazy" decoding="async">
   <div class="tradition-voile"></div>
   <div class="tradition-texte conteneur revele">
     <span class="surtitre surtitre-clair"><?= te('Une tradition transmise') ?></span>

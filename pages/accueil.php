@@ -6,7 +6,7 @@
   <div class="hero-voile"></div>
   <div class="hero-contenu conteneur">
     <span class="surtitre surtitre-clair apparait"><?= te("Huile d'olive vierge extra · Tunisie") ?></span>
-    <h1 class="apparait apparait-2"><?= te('Née sous le soleil') ?><br><em><?= te('méditerranéen.') ?></em></h1>
+    <h1 class="apparait apparait-2"><span class="sr-only"><?= te("Orzeta, huile d'olive vierge extra tunisienne :") ?> </span><?= te('Née sous le soleil') ?><br><em><?= te('méditerranéen.') ?></em></h1>
     <p class="apparait apparait-3"><?= te("ORZETA naît en Tunisie, là où le soleil, la terre et des générations d'oléiculteurs façonnent des huiles au caractère méditerranéen singulier.") ?></p>
     <div class="hero-boutons apparait apparait-4">
       <a class="bouton bouton-orange" href="<?= e(url('produits')) ?>"><?= te('Découvrir notre gamme') ?> <?= icone('fleche', 'ico ico-petit ico-dir') ?></a>
@@ -59,7 +59,7 @@
 
 <section class="partenaires">
   <div class="partenaires-image">
-    <img src="<?= e(base()) ?>assets/img/partenaires.webp" alt="" width="1600" height="901" loading="lazy" decoding="async">
+    <img src="<?= e(base()) ?>assets/img/partenaires.webp" alt="<?= te("Chef versant de l'huile d'olive Orzeta sur une assiette") ?>" width="1600" height="901" loading="lazy" decoding="async">
   </div>
   <div class="partenaires-texte">
     <span class="surtitre surtitre-orange"><?= te('Professionnels') ?></span>
@@ -77,7 +77,7 @@
 </section>
 
 <section class="signature">
-  <img class="signature-image" src="<?= e(base()) ?>assets/img/histoire-ouverture.webp" alt="" width="1920" height="1280" loading="lazy" decoding="async">
+  <img class="signature-image" src="<?= e(base()) ?>assets/img/histoire-ouverture.webp" alt="<?= te('Olivier au coucher du soleil dans une oliveraie tunisienne') ?>" width="1920" height="1280" loading="lazy" decoding="async">
   <div class="signature-voile"></div>
   <div class="signature-texte conteneur revele">
     <span class="surtitre surtitre-clair"><?= te('La Signature Orzeta') ?></span>

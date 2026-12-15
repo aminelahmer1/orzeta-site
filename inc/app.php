@@ -125,7 +125,7 @@ function router($chemin) {
     $q = $morceaux[1] ?? '';
     if (count($morceaux) > 2) { return [$lang, '404', null]; }
     if ($p === '' || $p === 'index.php') { return [$lang, 'accueil', null]; }
-    if (in_array($p, ['produits', 'histoire', 'contact'], true) && $q === '') { return [$lang, $p, null]; }
+    if (in_array($p, ['produits', 'histoire', 'contact', 'faq'], true) && $q === '') { return [$lang, $p, null]; }
     if (isset($GAMMES[$p]) && $q === '') { return [$lang, 'gamme', $p]; }
     if ($p === 'recettes' && $q === '') { return [$lang, 'recettes', null]; }
     if ($p === 'recettes' && isset($RECETTES_PAR_ID[$q])) { return [$lang, 'recette', $q]; }
@@ -147,16 +147,17 @@ function chemin_page($page, $param) {
 function seo_page($page, $param) {
     global $GAMMES, $RECETTES_PAR_ID;
     $D = [
-        'accueil'  => ["Orzeta — Huile d'Olive Vierge Extra de Tunisie", "Orzeta, huile d'olive vierge extra née en Tunisie, sous le soleil méditerranéen. Une origine, trois expressions — Sun, Grove et Organic — extraites à froid."],
-        'produits' => ["Nos huiles d'olive vierge extra — Orzeta", "Une origine, trois expressions : Sun, Grove et Organic. Huiles d'olive vierge extra tunisiennes, extraction à froid, du format 250 mL au 1 L."],
-        'recettes' => ["Recettes à l'huile d'olive — Orzeta", "Recettes méditerranéennes et tunisiennes à l'huile d'olive vierge extra Orzeta : salades, poissons, viandes et entrées, pas à pas."],
-        'histoire' => ["Notre histoire — Orzeta, huile d'olive de Tunisie", "L'histoire d'Orzeta : une huile d'olive née au cœur de la Tunisie, portée par un savoir-faire oléicole transmis à travers les générations."],
-        'contact'  => ["Contact — Orzeta", "Contactez Orzeta : questions sur nos huiles d'olive, demandes de partenariat pour distributeurs, restaurants et épiceries fines."],
+        'accueil'  => ["Huile d'olive vierge extra tunisienne | Orzeta", "Orzeta, huile d'olive vierge extra de Tunisie, extraite à froid. Trois huiles tunisiennes — Sun, Grove et Organic bio — pour la cuisine, les salades et la dégustation."],
+        'produits' => ["Huiles d'olive vierge extra tunisiennes : Sun, Grove, Organic | Orzeta", "Comparez nos trois huiles d'olive vierge extra tunisiennes : Sun, Grove et Organic bio. Extraction à froid, acidité de 0,3 à 0,8 %, du 250 mL au 1 L."],
+        'recettes' => ["Recettes tunisiennes et méditerranéennes à l'huile d'olive | Orzeta", "Slata tounsia, daurade à la sfaxienne, houmous… Recettes tunisiennes et méditerranéennes à l'huile d'olive vierge extra Orzeta, expliquées pas à pas."],
+        'histoire' => ["Histoire de l'huile d'olive tunisienne, de Carthage à Orzeta", "De Carthage aux oliveraies de Sfax : l'histoire de l'huile d'olive tunisienne, ses variétés Chemlali et Chetoui, et le savoir-faire qui a donné naissance à Orzeta."],
+        'contact'  => ["Contact et distribution — Orzeta, huile d'olive tunisienne", "Contactez Orzeta : questions sur nos huiles d'olive tunisiennes, distribution, export, restaurants, hôtels et épiceries fines."],
+        'faq'      => ["Questions fréquentes sur l'huile d'olive tunisienne | Orzeta", "Origine, acidité, extraction à froid, cuisson, conservation, formats : toutes les réponses sur les huiles d'olive vierge extra tunisiennes Orzeta."],
         '404'      => ["Page introuvable — Orzeta", "Cette page n'existe pas ou a été déplacée."],
     ];
     if ($page === 'gamme') {
         $g = $GAMMES[$param];
-        return [t($g['nom']) . ' — ' . t("Huile d'olive vierge extra") . ' | Orzeta', t($g['description'])];
+        return [$g['nom'] . ' — ' . t($g['seo_titre']) . ' | Orzeta', t($g['seo_desc'])];
     }
     if ($page === 'recette') {
         $r = $RECETTES_PAR_ID[$param];

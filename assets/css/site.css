@@ -828,3 +828,61 @@ html[lang="ar"] .defilant-contour{ color:var(--contour); -webkit-text-stroke:0; 
   ::view-transition-old(root), ::view-transition-new(root){ animation:none; }
   .defilant-piste, .flotte-deco, .defilant-sep .ico{ animation:none; }
 }
+
+/* ------------------------------------------------------------------ *
+ *  QUIZ « QUELLE HUILE POUR VOUS ? » (page Produits)
+ * ------------------------------------------------------------------ */
+html:not(.js) .quiz{ display:none; }
+.quiz-carte[hidden], .quiz-resultat[hidden]{ display:none; }
+.quiz{ background:var(--creme); }
+.quiz-carte{ max-width:860px; margin-inline:auto; padding:clamp(24px, 4vw, 44px); border-radius:var(--rayon); background:#fff; box-shadow:var(--ombre); display:grid; gap:30px; justify-items:center; }
+.quiz-question{ width:100%; margin:0; padding:0; border:0; min-width:0; }
+.quiz-question legend{ display:flex; align-items:center; gap:12px; margin-bottom:14px; padding:0; font:600 clamp(20px, 2.2vw, 24px)/1.25 var(--titre); color:var(--encre); }
+.quiz-num{ flex:none; display:grid; place-items:center; width:32px; height:32px; border-radius:50%; background:var(--orange-clair); color:var(--orange-fonce); font:800 14px/1 var(--corps); }
+.quiz-choix{ display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:12px; }
+.quiz-option{ position:relative; cursor:pointer; }
+.quiz-option input{ position:absolute; opacity:0; inset:0; margin:0; cursor:pointer; }
+.quiz-option span{ display:flex; align-items:center; min-height:58px; height:100%; padding:14px 18px; border:1.5px solid var(--sable); border-radius:var(--rayon-petit); font-weight:700; font-size:16px; line-height:1.35; color:var(--texte); background:var(--creme); transition:border-color .2s, background-color .2s, color .2s, transform .2s var(--courbe); }
+.quiz-option:hover span{ border-color:var(--orange); transform:translateY(-1px); }
+.quiz-option input:checked + span{ border-color:var(--orange); background:var(--orange-clair); color:var(--orange-fonce); }
+.quiz-option input:focus-visible + span{ outline:2.5px solid var(--orange); outline-offset:3px; }
+.quiz-erreur{ color:var(--orange-fonce); font-weight:700; }
+.quiz-resultat{ max-width:960px; margin-inline:auto; display:grid; grid-template-columns:minmax(150px, .7fr) 1.3fr; align-items:center; gap:clamp(24px, 4vw, 56px); padding:clamp(24px, 4vw, 48px); border-radius:var(--rayon); box-shadow:var(--ombre-forte); outline:none; }
+.quiz-resultat.vu{ animation:quiz-apparait .6s var(--courbe) both; }
+@keyframes quiz-apparait{ from{ opacity:0; transform:translateY(24px); } to{ opacity:1; transform:none; } }
+.quiz-resultat-visuel img{ max-height:360px; width:auto; margin-inline:auto; filter:drop-shadow(0 24px 30px rgba(0,0,0,.28)); }
+.quiz-resultat h3{ margin-top:8px; font-size:clamp(34px, 4.4vw, 52px); font-weight:500; color:inherit; }
+.quiz-resultat p{ margin-top:16px; font-size:18px; }
+.quiz-actions{ margin-top:28px; display:flex; flex-wrap:wrap; align-items:center; gap:14px 24px; }
+.quiz-resultat.carte-sun{ background:var(--orange); color:#fff; }
+.quiz-resultat.carte-grove{ background:var(--vert); color:#fff; }
+.quiz-resultat.carte-organic{ background:var(--ecru); color:var(--vert); }
+.quiz-resultat.carte-sun .surtitre, .quiz-resultat.carte-grove .surtitre{ color:var(--orange-clair); }
+.quiz-resultat.carte-sun .bouton-plein, .quiz-resultat.carte-grove .bouton-plein{ background:#fff; color:var(--vert); }
+.quiz-resultat.carte-sun .lien-fleche, .quiz-resultat.carte-sun .lien-bouton{ color:#fff; }
+.quiz-resultat.carte-grove .lien-fleche, .quiz-resultat.carte-grove .lien-bouton{ color:var(--orange-clair); }
+@media (max-width:640px){
+  .quiz-resultat{ grid-template-columns:1fr; text-align:center; }
+  .quiz-resultat-visuel img{ max-height:240px; }
+  .quiz-actions{ justify-content:center; }
+}
+@media (prefers-reduced-motion: reduce){ .quiz-resultat.vu{ animation:none; } }
+
+/* ------------------------------------------------------------------ *
+ *  PAGE QUESTIONS FRÉQUENTES
+ * ------------------------------------------------------------------ */
+.faq-intro{ max-width:760px; margin-bottom:clamp(40px, 6vw, 64px); }
+.faq-intro h1{ margin-top:10px; font-size:clamp(40px, 5.6vw, 70px); font-weight:500; }
+.faq-intro > p{ margin-top:20px; font-size:18px; }
+.faq-theme{ max-width:900px; margin-bottom:clamp(36px, 5vw, 56px); }
+.faq-theme h2{ margin-bottom:18px; font-size:clamp(26px, 3vw, 34px); }
+.faq-question{ border-radius:var(--rayon-petit); background:#fff; box-shadow:var(--ombre); margin-bottom:12px; }
+.faq-question summary{ list-style:none; display:flex; align-items:center; justify-content:space-between; gap:18px; padding:20px 24px; font-weight:800; font-size:17px; color:var(--encre); cursor:pointer; }
+.faq-question summary::-webkit-details-marker{ display:none; }
+.faq-question summary .ico{ flex:none; transition:transform .3s; color:var(--orange); }
+.faq-question[open] summary .ico{ transform:rotate(180deg); }
+.faq-reponse{ padding:0 24px 22px; }
+.faq-reponse p{ color:var(--texte); }
+.faq-reponse .lien-fleche{ margin-top:14px; }
+.faq-fin{ max-width:900px; display:flex; flex-wrap:wrap; align-items:center; gap:16px 24px; padding:28px; border-radius:var(--rayon); background:var(--ecru); }
+.faq-fin p{ font:600 22px/1.3 var(--titre); color:var(--encre); }
