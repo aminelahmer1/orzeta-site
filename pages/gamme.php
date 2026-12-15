@@ -11,7 +11,7 @@ foreach ($BOUTEILLES as $forme => $tailles) {
   <div class="conteneur fiche-grille">
     <div class="fiche-visuel">
       <div class="fiche-bouteille">
-        <img id="fiche-image" src="<?= e(base() . image_bouteille($g['cle'])) ?>" alt="<?= e($g['nom']) ?> — <?= te("Huile d'Olive Vierge Extra") ?>" width="225" height="900" fetchpriority="high">
+        <img id="fiche-image" src="<?= e(base() . image_bouteille($g['cle'])) ?>" alt="<?= e($g['nom']) ?> — <?= te("Huile d'olive vierge extra tunisienne") ?>" width="225" height="900" fetchpriority="high">
       </div>
       <div class="choix-bouteille" id="choix-bouteille" data-images="<?= e(json_encode($images, JSON_UNESCAPED_SLASHES)) ?>">
         <p class="choix-titre"><?= te('Conditionnements disponibles') ?></p>
@@ -31,7 +31,7 @@ foreach ($BOUTEILLES as $forme => $tailles) {
     <div class="fiche-texte">
       <a class="fil" href="<?= e(url('produits')) ?>"><?= icone('retour', 'ico ico-petit ico-dir') ?><?= te('Nos Produits') ?></a>
       <span class="surtitre"><?= te($g['devise']) ?></span>
-      <h1><?= e($g['nom']) ?></h1>
+      <h1><?= e($g['nom']) ?><span class="sr-only"> — <?= te($g['seo_titre']) ?></span></h1>
       <p class="fiche-technique"><?= te($g['fiche']) ?></p>
       <p class="fiche-description"><?= te($g['description']) ?></p>
       <?php if ($g['details'] !== ''): ?><p class="fiche-details"><?= te($g['details']) ?></p><?php endif; ?>
@@ -96,3 +96,37 @@ foreach ($BOUTEILLES as $forme => $tailles) {
     </div>
   </div>
 </section>
+<?php
+/* Données structurées (Google) : la fiche produit et le fil d'Ariane */
+$contenances = [];
+foreach ($BOUTEILLES as $tailles) { foreach ($tailles as $libelle) { $contenances[$libelle] = true; } }
+?>
+<script type="application/ld+json"><?= json_encode([
+    '@context' => 'https://schema.org',
+    '@graph' => [
+        [
+            '@type' => 'Product',
+            '@id' => url_absolue($g['cle']) . '#produit',
+            'name' => 'Orzeta ' . $g['nom'],
+            'description' => t($g['seo_desc']),
+            'url' => url_absolue($g['cle']),
+            'image' => url_absolue(image_bouteille($g['cle']), 'fr'),
+            'brand' => ['@type' => 'Brand', 'name' => 'Orzeta'],
+            'manufacturer' => ['@id' => 'https://orzeta.com/#organisation'],
+            'category' => t("Huile d'olive vierge extra"),
+            'countryOfOrigin' => ['@type' => 'Country', 'name' => t('Tunisie')],
+            'additionalProperty' => [
+                ['@type' => 'PropertyValue', 'name' => t('Acidité'), 'value' => $g['acidite']],
+                ['@type' => 'PropertyValue', 'name' => t('Contenance'), 'value' => implode(' · ', array_keys($contenances))],
+            ],
+        ],
+        [
+            '@type' => 'BreadcrumbList',
+            'itemListElement' => [
+                ['@type' => 'ListItem', 'position' => 1, 'name' => t('Accueil'), 'item' => url_absolue('')],
+                ['@type' => 'ListItem', 'position' => 2, 'name' => t('Nos Produits'), 'item' => url_absolue('produits')],
+                ['@type' => 'ListItem', 'position' => 3, 'name' => $g['nom']],
+            ],
+        ],
+    ],
+], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?></script>

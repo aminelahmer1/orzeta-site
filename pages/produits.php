@@ -1,5 +1,5 @@
 <?php /* ==== Page Produits : slider + comparatif ==== */ ?>
-<h1 class="sr-only"><?= te('Nos Produits') ?></h1>
+<h1 class="sr-only"><?= te("Nos huiles d'olive vierge extra tunisiennes") ?></h1>
 <?php slider_gammes(); ?>
 
 <?php bandeau_defilant('vert', 1.5, 'var(--ecru)'); ?>
@@ -20,7 +20,7 @@
       <?php foreach ($GAMMES as $g): ?>
       <a class="cmp-cell cmp-tete" data-g="<?= e($g['cle']) ?>" href="<?= e(url($g['cle'])) ?>">
         <span class="cmp-disque"></span>
-        <img src="<?= e(base() . image_bouteille($g['cle'])) ?>" alt="" width="190" height="760" loading="lazy" decoding="async">
+        <img src="<?= e(base() . image_bouteille($g['cle'])) ?>" alt="<?= e($g['nom']) ?> — <?= te("Huile d'olive vierge extra tunisienne") ?>" width="190" height="760" loading="lazy" decoding="async">
         <span class="cmp-devise"><?= te($g['devise']) ?></span>
         <h3><?= e($g['nom']) ?></h3>
       </a>
@@ -79,6 +79,8 @@
     </div>
   </div>
 </section>
+
+<?php quiz_huile(); ?>
 
 <section class="bandeau-image">
   <img src="<?= e(base()) ?>assets/img/la-gamme.webp" alt="<?= te('La gamme Orzeta') ?>" width="1600" height="900" loading="lazy" decoding="async">

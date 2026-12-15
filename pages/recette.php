@@ -57,15 +57,48 @@ $autres = array_values(array_filter($RECETTES, function ($x) use ($r) { return $
   </div>
 </section>
 <?php endif; ?>
-<script type="application/ld+json"><?= json_encode([
-    '@context' => 'https://schema.org',
+<?php
+/* Données structurées (Google) : la recette et le fil d'Ariane */
+/** "20 min", "1 h 10", "1 h" → durée ISO 8601 (PT20M, PT1H10M, PT1H). Vide si pas de durée. */
+function duree_iso($texte) {
+    if (!preg_match('/^\s*(?:(\d+)\s*h)?\s*(\d+)?\s*(?:min)?\s*$/', $texte, $m) || ($m[1] ?? '') . ($m[2] ?? '') === '') { return ''; }
+    return 'PT' . (($m[1] ?? '') !== '' ? (int) $m[1] . 'H' : '') . (($m[2] ?? '') !== '' ? (int) $m[2] . 'M' : '');
+}
+$infos = [];
+foreach ($r['infos'] as $info) { $infos[$info[0]] = $info[1]; }
+$CATEGORIES = ['salade' => 'Salade', 'plat' => 'Plat', 'entree' => 'Entrée', 'aperitif' => 'Apéritif'];
+$recette_ld = [
     '@type' => 'Recipe',
     'name' => t($r['titre']),
     'description' => t($r['resume']),
     'image' => url_absolue($r['image'], 'fr'),
+    'url' => url_absolue('recettes/' . $r['id']),
+    'author' => ['@type' => 'Organization', 'name' => 'Orzeta', '@id' => 'https://orzeta.com/#organisation'],
+    'recipeCategory' => t($CATEGORIES[$r['categorie']] ?? 'Plat'),
+    'recipeCuisine' => t(in_array($r['id'], ['slata-tounsia', 'daurade'], true) ? 'Tunisienne' : 'Méditerranéenne'),
+    'keywords' => t("Huile d'olive vierge extra tunisienne") . ', ' . 'Orzeta ' . $g['nom'],
+    'totalTime' => 'PT' . (int) $r['minutes'] . 'M',
     'recipeIngredient' => array_map('t', $r['ingredients']),
     'recipeInstructions' => array_map(function ($s) { return ['@type' => 'HowToStep', 'text' => t($s)]; }, $r['etapes']),
     'recipeYield' => t($r['personnes']),
-    'brand' => ['@id' => 'https://orzeta.com/#organisation'],
     'inLanguage' => $LANGUE,
+];
+foreach (['prepTime' => 'Préparation', 'cookTime' => 'Cuisson'] as $cle => $libelle) {
+    $d = duree_iso($infos[$libelle] ?? '');
+    if ($d !== '') { $recette_ld[$cle] = $d; }
+}
+?>
+<script type="application/ld+json"><?= json_encode([
+    '@context' => 'https://schema.org',
+    '@graph' => [
+        $recette_ld,
+        [
+            '@type' => 'BreadcrumbList',
+            'itemListElement' => [
+                ['@type' => 'ListItem', 'position' => 1, 'name' => t('Accueil'), 'item' => url_absolue('')],
+                ['@type' => 'ListItem', 'position' => 2, 'name' => t('Nos Recettes'), 'item' => url_absolue('recettes')],
+                ['@type' => 'ListItem', 'position' => 3, 'name' => t($r['titre'])],
+            ],
+        ],
+    ],
 ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?></script>

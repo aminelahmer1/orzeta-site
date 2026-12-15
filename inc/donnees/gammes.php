@@ -16,6 +16,8 @@ $NUTRITION = [
 $GAMMES = [
     'sun' => [
         'cle' => 'sun',
+        'seo_titre' => "Huile d'olive vierge extra tunisienne douce",
+        'seo_desc' => "Sun Signature d'Orzeta : huile d'olive vierge extra tunisienne douce et fruitée, acidité < 0,8 %, extraite à froid. Idéale pour la cuisine de tous les jours.",
         'nom' => 'Sun Signature',
         'court' => 'Sun',
         'devise' => "L'essentiel du quotidien",
@@ -37,6 +39,8 @@ $GAMMES = [
     ],
     'grove' => [
         'cle' => 'grove',
+        'seo_titre' => "Huile d'olive vierge extra tunisienne intense",
+        'seo_desc' => "Grove Signature d'Orzeta : huile d'olive vierge extra tunisienne intense, acidité < 0,5 %, olives de parcelles sélectionnées. Pour salades, assaisonnements et finitions.",
         'nom' => 'Grove Signature',
         'court' => 'Grove',
         'devise' => "L'essentiel à table",
@@ -58,6 +62,8 @@ $GAMMES = [
     ],
     'organic' => [
         'cle' => 'organic',
+        'seo_titre' => "Huile d'olive bio tunisienne vierge extra",
+        'seo_desc' => "Organic Signature d'Orzeta : huile d'olive vierge extra bio, 100 % olives tunisiennes (Chemlali, Koroneiki, Arbosana), acidité ≤ 0,3 %, extraite à froid.",
         'nom' => 'Organic Signature',
         'court' => 'Organic',
         'devise' => "L'essentiel bio",
