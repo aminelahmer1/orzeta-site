@@ -1,81 +1,44 @@
-<?php /* ==== Page Produits : slider + comparatif ==== */ ?>
+<?php /* ==== Page Produits : slider + une huile pour chaque moment ==== */ ?>
 <h1 class="sr-only"><?= te("Nos huiles d'olive vierge extra tunisiennes") ?></h1>
 <?php slider_gammes(); ?>
 
 <?php bandeau_defilant('vert', 1.5, 'var(--ecru)'); ?>
 
-<section class="section section-creme comparer">
+<section class="section section-creme moments">
   <div class="conteneur">
-    <?php titre_section('Nos gammes', 'Comparer nos huiles', 'Trois caractères, une même exigence : trouvez celle qui vous ressemble.', 'centre'); ?>
+    <?php titre_section('Nos gammes', 'Une huile pour chaque moment', 'Douce pour cuisiner, intense pour assaisonner, bio pour déguster. Dans une cuisine tunisienne, on ne choisit pas : on a les trois.', 'centre'); ?>
 
-    <div class="cmp-onglets" role="tablist" aria-label="<?= te('Nos gammes') ?>">
-      <?php foreach ($GAMMES as $g): ?>
-      <button type="button" role="tab" class="cmp-onglet" data-g="<?= e($g['cle']) ?>" aria-selected="<?= $g['cle'] === 'sun' ? 'true' : 'false' ?>"><span class="pastille pastille-<?= e($g['cle']) ?>"></span><?= e($g['court']) ?></button>
+    <div class="moments-grille">
+      <?php foreach ($GAMMES as $g): $bio = $g['cle'] === 'organic'; ?>
+      <article class="moment revele" data-g="<?= e($g['cle']) ?>">
+        <span class="moment-quand"><?= te($g['moment']) ?></span>
+        <a class="moment-visuel" href="<?= e(url($g['cle'])) ?>" tabindex="-1" aria-hidden="true">
+          <span class="moment-disque"></span>
+          <img src="<?= e(base() . image_bouteille($g['cle'])) ?>" alt="" width="190" height="760" loading="lazy" decoding="async">
+          <?php if ($bio): ?><span class="moment-badge"><?= icone('feuille', 'ico ico-petit') ?><?= te('Certifiée bio') ?></span><?php endif; ?>
+        </a>
+        <span class="moment-devise"><?= te($g['devise']) ?></span>
+        <h3><a href="<?= e(url($g['cle'])) ?>"><?= e($g['nom']) ?></a></h3>
+        <p class="moment-accroche"><?= te($g['accroche']) ?></p>
+        <ul class="moment-usages"><?php foreach ($g['usages'] as $u): ?><li><?= te($u) ?></li><?php endforeach; ?></ul>
+        <?php if ($bio): ?><p class="moment-bio"><?= te('Olives tunisiennes issues de l’agriculture biologique, cultivées sans pesticides ni engrais chimiques de synthèse.') ?></p><?php endif; ?>
+        <a class="moment-lien" href="<?= e(url($g['cle'])) ?>"><?= te('Voir la fiche') ?> <?= icone('fleche', 'ico ico-petit ico-dir') ?></a>
+      </article>
       <?php endforeach; ?>
     </div>
 
-    <div class="cmp revele" data-actif="sun">
-      <!-- en-têtes : bouteilles -->
-      <div class="cmp-coin" aria-hidden="true"></div>
-      <?php foreach ($GAMMES as $g): ?>
-      <a class="cmp-cell cmp-tete" data-g="<?= e($g['cle']) ?>" href="<?= e(url($g['cle'])) ?>">
-        <span class="cmp-disque"></span>
-        <img src="<?= e(base() . image_bouteille($g['cle'])) ?>" alt="<?= e($g['nom']) ?> — <?= te("Huile d'olive vierge extra tunisienne") ?>" width="190" height="760" loading="lazy" decoding="async">
-        <span class="cmp-devise"><?= te($g['devise']) ?></span>
-        <h3><?= e($g['nom']) ?></h3>
-      </a>
-      <?php endforeach; ?>
-
-      <!-- acidité -->
-      <div class="cmp-label"><?= te('Acidité') ?><small><?= te("Plus elle est basse, plus l'huile est fine.") ?></small></div>
-      <?php foreach ($GAMMES as $g): ?>
-      <div class="cmp-cell" data-g="<?= e($g['cle']) ?>">
-        <strong class="cmp-valeur"><bdi dir="ltr"><?= e($g['acidite']) ?></bdi></strong>
-        <span class="cmp-jauge" style="--v:<?= round($g['acidite_max'] / 0.8 * 100) ?>%"><span></span></span>
+    <div class="trio revele">
+      <div class="trio-tete">
+        <span class="surtitre"><?= te('Le rituel Orzeta') ?></span>
+        <h3><?= te('Trois huiles, une journée de cuisine') ?></h3>
+        <p><?= te('Chaque huile a sa place dans la cuisine. Gardez les trois à portée de main.') ?></p>
       </div>
-      <?php endforeach; ?>
-
-      <!-- intensité -->
-      <div class="cmp-label"><?= te('Profil aromatique') ?></div>
-      <?php foreach ($GAMMES as $g): ?>
-      <div class="cmp-cell" data-g="<?= e($g['cle']) ?>">
-        <span class="cmp-niveaux" role="img" aria-label="<?= (int) $g['intensite'] ?> / 5"><?php for ($i = 1; $i <= 5; $i++): ?><span class="<?= $i <= $g['intensite'] ? 'plein' : '' ?>"></span><?php endfor; ?></span>
-        <span class="cmp-bornes"><span><?= te('Doux') ?></span><span><?= te('Intense') ?></span></span>
-      </div>
-      <?php endforeach; ?>
-
-      <!-- usages -->
-      <div class="cmp-label"><?= te('Idéal avec') ?></div>
-      <?php foreach ($GAMMES as $g): ?>
-      <div class="cmp-cell" data-g="<?= e($g['cle']) ?>">
-        <ul class="cmp-tags"><?php foreach ($g['usages'] as $u): ?><li><?= te($u) ?></li><?php endforeach; ?></ul>
-      </div>
-      <?php endforeach; ?>
-
-      <!-- extraction / bio -->
-      <div class="cmp-label"><?= te('Extraction à froid') ?></div>
-      <?php foreach ($GAMMES as $g): ?>
-      <div class="cmp-cell" data-g="<?= e($g['cle']) ?>"><span class="cmp-oui"><?= icone('check', 'ico') ?></span></div>
-      <?php endforeach; ?>
-      <div class="cmp-label"><?= te('Agriculture biologique') ?></div>
-      <?php foreach ($GAMMES as $g): $bio = $g['cle'] === 'organic'; ?>
-      <div class="cmp-cell" data-g="<?= e($g['cle']) ?>"><?php if ($bio): ?><span class="cmp-badge"><?= icone('feuille', 'ico ico-petit') ?><?= te('Certifiée') ?></span><?php else: ?><span class="cmp-non" aria-label="<?= te('Non') ?>">—</span><?php endif; ?></div>
-      <?php endforeach; ?>
-
-      <!-- formats -->
-      <div class="cmp-label"><?= te('Conditionnements disponibles') ?></div>
-      <?php foreach ($GAMMES as $g): ?>
-      <div class="cmp-cell" data-g="<?= e($g['cle']) ?>">
-        <span class="cmp-format"><b>Marasca</b><bdi dir="ltr">250 ml – 1 L</bdi></span>
-        <span class="cmp-format"><b>Dorica</b><bdi dir="ltr">250 – 750 ml</bdi></span>
-      </div>
-      <?php endforeach; ?>
-
-      <!-- boutons -->
-      <div class="cmp-coin" aria-hidden="true"></div>
-      <?php foreach ($GAMMES as $g): ?>
-      <div class="cmp-cell cmp-pied" data-g="<?= e($g['cle']) ?>"><a class="cmp-bouton" href="<?= e(url($g['cle'])) ?>"><?= te('Voir la fiche') ?> <?= icone('fleche', 'ico ico-petit ico-dir') ?></a></div>
-      <?php endforeach; ?>
+      <ol class="trio-etapes">
+        <li data-g="organic"><span class="trio-heure"><?= te('Le matin') ?></span><b>Organic Signature</b><span><?= te('Un filet cru sur le pain chaud, avec quelques olives.') ?></span></li>
+        <li data-g="sun"><span class="trio-heure"><?= te('Le midi') ?></span><b>Sun Signature</b><span><?= te('Pour la cuisson : poissons, légumes et plats mijotés.') ?></span></li>
+        <li data-g="grove"><span class="trio-heure"><?= te('Le soir') ?></span><b>Grove Signature</b><span><?= te('Sur la slata tounsia, la méchouia ou une viande grillée.') ?></span></li>
+      </ol>
+      <a class="bouton bouton-plein trio-bouton" href="<?= e(url('contact')) ?>"><?= te('Demander les trois huiles') ?> <?= icone('fleche', 'ico ico-petit ico-dir') ?></a>
     </div>
   </div>
 </section>

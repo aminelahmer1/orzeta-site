@@ -35,6 +35,11 @@ foreach ($BOUTEILLES as $forme => $tailles) {
       <p class="fiche-technique"><?= te($g['fiche']) ?></p>
       <p class="fiche-description"><?= te($g['description']) ?></p>
       <?php if ($g['details'] !== ''): ?><p class="fiche-details"><?= te($g['details']) ?></p><?php endif; ?>
+      <dl class="fiche-chiffres">
+        <div><dt><?= te('Acidité') ?></dt><dd><bdi dir="ltr"><?= e($g['acidite']) ?></bdi><small><?= te("Plus elle est basse, plus l'huile est fine.") ?></small></dd></div>
+        <div><dt><?= te('Extraction à froid') ?></dt><dd><?= icone('check', 'ico') ?></dd></div>
+        <?php if ($g['cle'] === 'organic'): ?><div><dt><?= te('Agriculture biologique') ?></dt><dd><?= icone('feuille', 'ico') ?><?= te('Certifiée') ?></dd></div><?php endif; ?>
+      </dl>
       <div class="fiche-profil">
         <span><?= te('Profil aromatique') ?></span>
         <span class="fiche-profil-echelle"><small><?= te('Doux') ?></small><?= gouttes($g['intensite']) ?><small><?= te('Intense') ?></small></span>
